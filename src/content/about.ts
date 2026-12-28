@@ -1,7 +1,7 @@
 import frontImage from '@/assets/images/devmir-front.jpg'
 import showroomImage from '@/assets/images/showroom-wide.jpg'
 import entranceImage from '@/assets/images/sierra-socks-entrance.jpg'
-import sockWallImage from '@/assets/images/sock-wall.jpg'
+import sockRacksImage from '@/assets/images/sock-racks.jpg'
 import tradeShowMeeting from '@/assets/images/trade-show-meeting.jpg'
 import tradeShowTeam from '@/assets/images/trade-show-team.jpg'
 import { site } from '@/content/site'
@@ -73,7 +73,7 @@ export const aboutContent = {
     photos: [
       { src: entranceImage, alt: 'The Sierra Socks entrance at the Devmir building' },
       { src: showroomImage, alt: 'Sweaters, scarves, and socks in the Devmir showroom' },
-      { src: sockWallImage, alt: 'Patterned Sierra Socks on display in the showroom' },
+      { src: sockRacksImage, alt: 'Patterned Sierra Socks on display in the showroom' },
     ],
   },
 
