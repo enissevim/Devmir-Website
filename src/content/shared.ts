@@ -1,5 +1,15 @@
 import dotsImage from '@/assets/images/sierra-socks-dots.jpg'
 import tableclothImage from '@/assets/images/wear-sierra-tablecloth.jpg'
+import kohlsLogo from '@/assets/logos/kohls.svg'
+import targetLogo from '@/assets/logos/target.svg'
+import jcpenneyLogo from '@/assets/logos/jcpenney.svg'
+import amazonLogo from '@/assets/logos/amazon.svg'
+import walmartLogo from '@/assets/logos/walmart.svg'
+import wayfairLogo from '@/assets/logos/wayfair.svg'
+import etsyLogo from '@/assets/logos/etsy.svg'
+import googleShoppingLogo from '@/assets/logos/google-shopping.svg'
+import sierraSocksLogo from '@/assets/images/sierra-socks-logo.png'
+import wearSierraLogo from '@/assets/images/wear-sierra-logo.png'
 
 export type FeatureIcon = 'factory' | 'globe' | 'box' | 'shop' | 'screen' | 'truck'
 
@@ -36,17 +46,18 @@ export const features: readonly { icon: FeatureIcon; title: string; text: string
   },
 ]
 
+// Height is set per logo so they all look about the same size.
 export const channels = [
-  { name: "Kohl's", kind: 'Marketplace' },
-  { name: 'Target Plus', kind: 'Marketplace', color: '#a22626' },
-  { name: 'JCPenney', kind: 'Marketplace' },
-  { name: 'Amazon', kind: 'Marketplace', color: '#343b40' },
-  { name: 'Walmart', kind: 'Marketplace', color: '#19537d' },
-  { name: 'Wayfair', kind: 'Marketplace' },
-  { name: 'Etsy', kind: 'Marketplace' },
-  { name: 'Google Shopping', kind: 'Product discovery' },
-  { name: 'Wear Sierra', kind: 'Our own store' },
-  { name: 'Sierra Socks', kind: 'Our own store' },
+  { name: "Kohl's", logo: kohlsLogo, height: 34 },
+  { name: 'Target', logo: targetLogo, height: 66 },
+  { name: 'JCPenney', logo: jcpenneyLogo, height: 30 },
+  { name: 'Amazon', logo: amazonLogo, height: 36 },
+  { name: 'Walmart', logo: walmartLogo, height: 30 },
+  { name: 'Wayfair', logo: wayfairLogo, height: 34 },
+  { name: 'Etsy', logo: etsyLogo, height: 38 },
+  { name: 'Google Shopping', logo: googleShoppingLogo, height: 56 },
+  { name: 'Wear Sierra', logo: wearSierraLogo, height: 32 },
+  { name: 'Sierra Socks', logo: sierraSocksLogo, height: 34 },
 ] as const
 
 export const brandCards = [

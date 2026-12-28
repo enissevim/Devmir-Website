@@ -214,13 +214,8 @@ export function Channels() {
   return (
     <ul className="market-row">
       {channels.map((channel) => (
-        <li
-          key={channel.name}
-          className="market"
-          style={'color' in channel ? { color: channel.color } : undefined}
-        >
-          {channel.name}
-          <small>{channel.kind}</small>
+        <li key={channel.name} className="market">
+          <img src={channel.logo} alt={channel.name} style={{ height: channel.height }} />
         </li>
       ))}
     </ul>
