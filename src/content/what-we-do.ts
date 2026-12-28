@@ -1,4 +1,4 @@
-import warehouseImage from '@/assets/images/warehouse.jpg'
+import warehouseImage from '@/assets/images/warehouse-textiles.jpg'
 import { site } from '@/content/site'
 
 export const whatWeDoMeta = {
@@ -16,7 +16,7 @@ export const whatWeDoContent = {
     paragraph:
       'We do this work every day for our own brands. We can do it for yours, too.',
     image: warehouseImage,
-    imageAlt: 'Shelves of boxed products in the Devmir warehouse',
+    imageAlt: 'Folded textiles and boxed stock in the Devmir warehouse',
   },
 
   steps: {

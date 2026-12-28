@@ -1,4 +1,4 @@
-import argyleImage from '@/assets/images/sierra-socks-argyle.jpg'
+import aerialImage from '@/assets/images/devmir-aerial.jpg'
 import storeImage from '@/assets/images/sierra-socks-store.jpg'
 import { site } from '@/content/site'
 
@@ -13,13 +13,13 @@ export const aboutMeta = {
 
 export const aboutContent = {
   hero: {
-    headline: 'One sock led to another.',
+    headline: 'A Pittsboro company since 2002.',
     paragraphs: [
       'Devmir was founded in Pittsboro, North Carolina, in 2002. We worked with legwear and with wholesale buyers who cared about quality and consistency.',
       'Socks led us into manufacturing. Manufacturing led to brands of our own, then to retail shelves and online orders. It all still happens within the same company.',
     ],
-    image: argyleImage,
-    imageAlt: 'A stack of folded argyle Sierra Socks in five colors',
+    image: aerialImage,
+    imageAlt: 'The Devmir offices and warehouse in Pittsboro, seen from above',
   },
 
   video: {

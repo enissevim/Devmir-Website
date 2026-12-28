@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-type SectionVariant = 'white' | 'surface' | 'ivory' | 'navy' | 'accent'
+type SectionVariant = 'white' | 'surface' | 'ivory' | 'navy' | 'deep'
 
 interface SectionProps {
   children: ReactNode
@@ -15,7 +15,7 @@ const variantClasses: Record<SectionVariant, string> = {
   surface: 'bg-surface',
   ivory: 'bg-ivory',
   navy: 'bg-navy text-white',
-  accent: 'bg-accent text-white',
+  deep: 'bg-deep text-white',
 }
 
 export function Section({

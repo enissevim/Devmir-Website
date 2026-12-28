@@ -8,6 +8,7 @@ interface AutoplayVideoProps {
 
 export function AutoplayVideo({ src, poster }: AutoplayVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const pausedByVisitor = useRef(false)
   const prefersReducedMotion = usePrefersReducedMotion()
   const [playing, setPlaying] = useState(false)
 
@@ -18,14 +19,25 @@ export function AutoplayVideo({ src, poster }: AutoplayVideoProps) {
     video.muted = true
     if (prefersReducedMotion) {
       video.pause()
-    } else {
-      void video.play().catch(() => {})
+      return
     }
+
+    // Play only while on screen, and never restart a video the visitor paused.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        video.pause()
+      } else if (!pausedByVisitor.current) {
+        void video.play().catch(() => {})
+      }
+    })
+    observer.observe(video)
+    return () => observer.disconnect()
   }, [prefersReducedMotion, src])
 
   function toggle() {
     const video = videoRef.current
     if (!video) return
+    pausedByVisitor.current = !video.paused
     if (video.paused) {
       void video.play().catch(() => {})
     } else {
@@ -42,7 +54,7 @@ export function AutoplayVideo({ src, poster }: AutoplayVideoProps) {
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="none"
         aria-hidden="true"
         tabIndex={-1}
         onPlay={() => setPlaying(true)}

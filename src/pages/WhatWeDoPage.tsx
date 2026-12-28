@@ -24,14 +24,15 @@ export function WhatWeDoPage() {
             alt={hero.imageAlt}
             width={1280}
             height={720}
-            className="h-full w-full object-cover"
+            fetchPriority="high"
+            className="h-64 w-full rounded-xl object-cover md:h-[26rem]"
           />
         }
       >
         <p>{hero.paragraph}</p>
       </PageIntro>
 
-      <Section variant="white" className="pt-0 lg:pt-0" ariaLabelledby="how-we-work-heading">
+      <Section variant="white" ariaLabelledby="how-we-work-heading">
         <Container>
           <div>
             <SectionHeader id="how-we-work-heading" title={steps.headline} />

@@ -1,3 +1,7 @@
+import showroomImage from '@/assets/images/showroom.jpg'
+import warehouseImage from '@/assets/images/warehouse.jpg'
+import sierraSocksLogo from '@/assets/images/sierra-socks-logo.png'
+import wearSierraLogo from '@/assets/images/wear-sierra-logo.png'
 import tableclothImage from '@/assets/images/wear-sierra-tablecloth.jpg'
 import dotsImage from '@/assets/images/sierra-socks-dots.jpg'
 import buildingImage from '@/assets/images/devmir-building.jpg'
@@ -14,14 +18,15 @@ export const homeMeta = {
 
 export const homeContent = {
   hero: {
-    headline: 'It started with a sock.',
+    headline: 'In the business of everyday goods since 2002.',
     paragraph:
-      "Devmir Legwear is the Pittsboro, North Carolina company behind Sierra Socks and Wear Sierra. We've been making, selling, and shipping since 2002.",
-    primaryCta: { label: 'See our brands', href: '/#our-brands' },
-    secondaryCta: { label: 'Get in touch', href: '/contact/' },
-    video: {
-      src: '/media/wear-sierra-about-us.mp4',
-      poster: '/media/wear-sierra-about-us-poster.jpg',
+      "Devmir Legwear is a family of two brands, Sierra Socks and Wear Sierra. We make, sell, and ship products for everyday life, and we're based in Pittsboro, North Carolina.",
+    primaryCta: { label: 'Work with us', href: '/contact/' },
+    secondaryCta: { label: 'About the company', href: '/about/' },
+    photos: {
+      showroom: { src: showroomImage, alt: 'A wall of colorful socks in the Devmir showroom' },
+      warehouse: { src: warehouseImage, alt: 'Shelves of boxed products in the Devmir warehouse' },
+      building: { src: buildingImage, alt: 'The Devmir building in Pittsboro, North Carolina' },
     },
   },
 
@@ -31,6 +36,8 @@ export const homeContent = {
       {
         name: 'Sierra Socks',
         text: 'Everyday, performance, and compression socks for men, women, and kids. This is where we began.',
+        logo: sierraSocksLogo,
+        logoHeight: 135,
         image: dotsImage,
         href: 'https://www.sierrasocks.com/',
         cta: 'Visit Sierra Socks',
@@ -38,6 +45,8 @@ export const homeContent = {
       {
         name: 'Wear Sierra',
         text: 'Our online marketplace for clothing, accessories, and home goods, with our own products alongside brands we believe in.',
+        logo: wearSierraLogo,
+        logoHeight: 122,
         image: tableclothImage,
         href: 'https://www.wearsierra.com/',
         cta: 'Visit Wear Sierra',
@@ -74,8 +83,11 @@ export const homeContent = {
       'Devmir began in 2002 with socks and wholesale buyers who cared about quality. Socks led to manufacturing, then to brands of our own, then to stores and online shops across the country.',
       "We're still in Pittsboro, and we still learn this business one order at a time.",
     ],
-    image: buildingImage,
-    imageAlt: 'The colorful Devmir building in Pittsboro, North Carolina',
+    video: {
+      // Starts just after the title card
+      src: '/media/wear-sierra-about-us.mp4#t=2.8',
+      poster: '/media/wear-sierra-about-us-poster.jpg',
+    },
     cta: { label: 'More about us', href: '/about/' },
   },
 } as const

@@ -37,7 +37,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   'outline-light':
     'bg-transparent text-white border border-white/40 hover:bg-white/10 focus-visible:ring-white',
   light:
-    'bg-white text-accent border border-white hover:bg-white/90 focus-visible:ring-white focus-visible:ring-offset-accent',
+    'bg-white text-accent border border-white hover:bg-white/90 focus-visible:ring-white focus-visible:ring-offset-deep',
   text: 'bg-transparent text-accent hover:text-accent-hover underline-offset-4 hover:underline p-0 border-0',
 }
 

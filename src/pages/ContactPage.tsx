@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async'
 import { PageMeta } from '@/components/seo/PageMeta'
 import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
+import { PageIntro } from '@/components/ui/PageIntro'
 import { Section } from '@/components/ui/Section'
 import { submitNetlifyForm } from '@/lib/netlifyForm'
 import { site } from '@/content/site'
@@ -121,18 +122,16 @@ export function ContactPage() {
         <script type="application/ld+json">{JSON.stringify(localBusinessSchema)}</script>
       </Helmet>
 
-      <Section variant="white" ariaLabelledby="contact-heading">
+      <PageIntro id="contact-heading" headline={content.hero.headline}>
+        <p>{content.hero.paragraph}</p>
+      </PageIntro>
+
+      <Section variant="white">
         <Container>
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <h1
-                id="contact-heading"
-                className="font-display text-[clamp(2.75rem,6vw,4.25rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-navy text-balance"
-              >
-                {content.hero.headline}
-              </h1>
-              <p className="mt-7 type-body text-muted">{content.hero.paragraph}</p>
-              <address className="mt-10 border-t border-border pt-8 space-y-4 not-italic">
+              <h2 className="font-display text-2xl font-semibold text-navy">Reach us directly</h2>
+              <address className="mt-5 space-y-4 not-italic">
                 <p className="text-base leading-relaxed text-muted">
                   <span className="font-semibold text-navy">{contact.company}</span>
                   <br />

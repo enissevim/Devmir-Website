@@ -26,16 +26,44 @@ export function HomePage() {
       <PageIntro
         id="home-hero-heading"
         headline={hero.headline}
-        media={<AutoplayVideo src={hero.video.src} poster={hero.video.poster} />}
+        media={
+          <div className="grid grid-cols-2 gap-2.5 md:grid-cols-[1fr_1.7fr_1fr] md:gap-4">
+            <img
+              src={hero.photos.warehouse.src}
+              alt={hero.photos.warehouse.alt}
+              width={1280}
+              height={720}
+              fetchPriority="high"
+              className="col-span-2 h-56 w-full rounded-xl object-cover md:order-2 md:col-span-1 md:h-[21rem]"
+            />
+            <img
+              src={hero.photos.showroom.src}
+              alt={hero.photos.showroom.alt}
+              width={1280}
+              height={720}
+              className="h-44 w-full rounded-xl object-cover object-right md:order-1 md:h-[21rem]"
+            />
+            <img
+              src={hero.photos.building.src}
+              alt={hero.photos.building.alt}
+              width={1280}
+              height={720}
+              className="h-44 w-full rounded-xl object-cover object-[72%_50%] md:order-3 md:h-[21rem]"
+            />
+          </div>
+        }
       >
         <p>{hero.paragraph}</p>
-        <div className="flex flex-col gap-3 pt-3 sm:flex-row">
-          <Button as="a" href={hero.primaryCta.href}>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-3">
+          <Button as="a" href={hero.primaryCta.href} variant="light">
             {hero.primaryCta.label}
           </Button>
-          <Button as="a" href={hero.secondaryCta.href} variant="secondary">
+          <Link
+            to={hero.secondaryCta.href}
+            className="py-2.5 text-base font-medium text-white underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
             {hero.secondaryCta.label}
-          </Button>
+          </Link>
         </div>
       </PageIntro>
 
@@ -68,10 +96,18 @@ export function HomePage() {
                       decoding="async"
                     />
                   </a>
-                  <h3 className="mt-6 font-display text-2xl font-semibold text-navy">
-                    {brand.name}
+                  <h3 className="mt-7">
+                    <img
+                      src={brand.logo}
+                      alt={brand.name}
+                      width={640}
+                      height={brand.logoHeight}
+                      className="h-auto w-60"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </h3>
-                  <p className="mt-3 max-w-[30rem] type-body text-muted">{brand.text}</p>
+                  <p className="mt-5 max-w-[30rem] type-body text-muted">{brand.text}</p>
                   <p className="mt-5">
                     <a
                       href={brand.href}
@@ -112,15 +148,9 @@ export function HomePage() {
         <Container>
           <div>
             <div className="grid items-center gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
-              <img
-                src={ourStory.image}
-                alt={ourStory.imageAlt}
-                width={1280}
-                height={720}
-                className="aspect-video w-full rounded-2xl object-cover"
-                loading="lazy"
-                decoding="async"
-              />
+              <div className="aspect-video overflow-hidden rounded-2xl bg-surface">
+                <AutoplayVideo src={ourStory.video.src} poster={ourStory.video.poster} />
+              </div>
               <div>
                 <SectionHeader id="our-story-heading" title={ourStory.headline} />
                 <div className="mt-5 space-y-4 type-body text-muted">

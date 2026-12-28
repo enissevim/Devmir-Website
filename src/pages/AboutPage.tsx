@@ -21,9 +21,10 @@ export function AboutPage() {
           <img
             src={hero.image}
             alt={hero.imageAlt}
-            width={1200}
-            height={900}
-            className="h-full w-full object-cover"
+            width={1280}
+            height={720}
+            fetchPriority="high"
+            className="h-64 w-full rounded-xl object-cover object-[50%_62%] md:h-[26rem]"
           />
         }
       >
@@ -32,7 +33,7 @@ export function AboutPage() {
         ))}
       </PageIntro>
 
-      <Section variant="surface" ariaLabelledby="about-video-heading">
+      <Section variant="white" ariaLabelledby="about-video-heading">
         <Container>
           <div className="mx-auto max-w-[680px] text-center">
             <SectionHeader id="about-video-heading" title={video.headline} align="center" />
@@ -56,7 +57,7 @@ export function AboutPage() {
         </Container>
       </Section>
 
-      <Section variant="white" ariaLabelledby="timeline-heading">
+      <Section variant="white" className="pt-0 lg:pt-0" ariaLabelledby="timeline-heading">
         <Container>
           <div>
             <SectionHeader id="timeline-heading" title={timeline.headline} />

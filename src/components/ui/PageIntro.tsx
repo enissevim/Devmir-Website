@@ -5,28 +5,29 @@ interface PageIntroProps {
   id: string
   headline: string
   children: ReactNode
-  media: ReactNode
+  /** Sits half on the green band and half on the page below it. */
+  media?: ReactNode
 }
 
 export function PageIntro({ id, headline, children, media }: PageIntroProps) {
   return (
-    <section className="bg-white py-14 lg:py-24" aria-labelledby={id}>
-      <Container>
-        <div className="page-intro">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <h1
-                id={id}
-                className="font-display text-[clamp(2.75rem,6vw,4.25rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-navy text-balance"
-              >
-                {headline}
-              </h1>
-              <div className="mt-7 max-w-[34rem] space-y-5 type-body text-muted">{children}</div>
-            </div>
-            <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-surface">{media}</div>
+    <section aria-labelledby={id}>
+      <div
+        className={`bg-deep pt-12 text-white lg:pt-20 ${media ? 'pb-40 lg:pb-56' : 'pb-12 lg:pb-20'}`}
+      >
+        <Container>
+          <div className="page-intro grid gap-6 lg:grid-cols-[1.45fr_1fr] lg:items-end lg:gap-16">
+            <h1
+              id={id}
+              className="font-display text-[clamp(2.625rem,5.2vw,4.25rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-white text-balance"
+            >
+              {headline}
+            </h1>
+            <div className="max-w-[34rem] space-y-4 type-body text-on-deep">{children}</div>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </div>
+      {media && <Container className="-mt-28 lg:-mt-40">{media}</Container>}
     </section>
   )
 }
