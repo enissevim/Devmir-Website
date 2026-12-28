@@ -50,15 +50,24 @@ export function HomePage() {
             {ourBrands.brands.map((brand) => (
               <div key={brand.name}>
                 <article>
-                  <img
-                    src={brand.image}
-                    alt={brand.imageAlt}
-                    width={1200}
-                    height={900}
-                    className="aspect-[4/3] w-full rounded-2xl object-cover"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <a
+                    href={brand.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="brand-photo block overflow-hidden rounded-2xl"
+                  >
+                    <img
+                      src={brand.image}
+                      alt=""
+                      width={1200}
+                      height={900}
+                      className="aspect-[4/3] w-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
                   <h3 className="mt-6 font-display text-2xl font-semibold text-navy">
                     {brand.name}
                   </h3>

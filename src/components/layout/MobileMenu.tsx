@@ -54,25 +54,25 @@ export function MobileMenu({ open, onClose, pathname, hash = '' }: MobileMenuPro
     }
   }, [open])
 
-  if (!open) return null
-
   return (
     <div
       id="mobile-menu"
-      className="fixed inset-0 z-40 lg:hidden"
+      className="mobile-menu fixed inset-0 z-[60] lg:hidden"
+      data-open={open}
+      inert={!open}
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"
     >
       <div
-        className="absolute inset-0 bg-navy/20"
+        className="mobile-menu-backdrop absolute inset-0 bg-navy/30"
         onClick={onClose}
         aria-hidden="true"
       />
 
       <div
         ref={panelRef}
-        className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white shadow-2xl"
+        className="mobile-menu-panel absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col overflow-y-auto overscroll-contain bg-white pb-[env(safe-area-inset-bottom)]"
       >
         <div className="flex items-center justify-between border-b border-border px-6 py-5">
           <SiteLogo linked={false} />
@@ -129,7 +129,7 @@ export function MobileMenu({ open, onClose, pathname, hash = '' }: MobileMenuPro
           })}
         </nav>
 
-        <div className="border-t border-border px-6 py-6">
+        <div className="border-t border-border px-6 py-6" onClick={onClose}>
           <Button as="a" href="/contact/" variant="primary" className="w-full">
             Contact
           </Button>

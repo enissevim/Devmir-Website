@@ -144,7 +144,6 @@ export function Header() {
       </header>
 
       <MobileMenu
-        key={`${pathname}${hash}`}
         open={menuOpen}
         onClose={closeMenu}
         pathname={pathname}

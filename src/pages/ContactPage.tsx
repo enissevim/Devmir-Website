@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { PageMeta } from '@/components/seo/PageMeta'
 import { Button } from '@/components/ui/Button'
@@ -8,11 +8,42 @@ import { submitNetlifyForm } from '@/lib/netlifyForm'
 import { site } from '@/content/site'
 import { contactContent, contactMeta } from '@/content/contact'
 
+const requiredMessages: Record<string, string> = {
+  name: 'Please add your name.',
+  email: 'Please add your email so we can reply.',
+  help: 'Please choose the closest option.',
+  message: 'Please write a short message.',
+}
+
+function findFieldErrors(form: HTMLFormElement): Record<string, string> {
+  const errors: Record<string, string> = {}
+  const data = new FormData(form)
+  for (const [name, message] of Object.entries(requiredMessages)) {
+    if (!String(data.get(name) ?? '').trim()) errors[name] = message
+  }
+  const email = form.elements.namedItem('email')
+  if (!errors.email && email instanceof HTMLInputElement && !email.validity.valid) {
+    errors.email = 'Please check this email address. It should look like name@example.com.'
+  }
+  return errors
+}
+
+function FieldError({ name, errors }: { name: string; errors: Record<string, string> }) {
+  if (!errors[name]) return null
+  return (
+    <p id={`${name}-error`} className="mt-2 text-base text-danger">
+      {errors[name]}
+    </p>
+  )
+}
+
 export function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const submittingRef = useRef(false)
+  const successRef = useRef<HTMLDivElement>(null)
   const { contact } = site
   const content = contactContent
 
@@ -32,12 +63,33 @@ export function ContactPage() {
     },
   }
 
+  useEffect(() => {
+    if (submitted) successRef.current?.focus()
+  }, [submitted])
+
+  function clearFieldError(name: string) {
+    setFieldErrors((current) => {
+      if (!current[name]) return current
+      const next = { ...current }
+      delete next[name]
+      return next
+    })
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
     if (submittingRef.current) return
 
     setError(null)
+
+    const invalid = findFieldErrors(event.currentTarget)
+    setFieldErrors(invalid)
+    const firstInvalid = Object.keys(invalid)[0]
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus()
+      return
+    }
 
     if (import.meta.env.DEV) {
       setError(
@@ -93,7 +145,7 @@ export function ContactPage() {
                 <p>
                   <a
                     href={contact.phoneHref}
-                    className="text-base font-medium text-charcoal transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                    className="text-base font-medium text-charcoal transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 inline-block py-1.5"
                   >
                     {contact.phone}
                   </a>
@@ -101,7 +153,7 @@ export function ContactPage() {
                 <p>
                   <a
                     href={contact.emailHref}
-                    className="text-base font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                    className="text-base font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 inline-block py-1.5"
                   >
                     {contact.email}
                   </a>
@@ -113,8 +165,9 @@ export function ContactPage() {
               {submitted ? (
                 <div
                   className="rounded-2xl bg-surface p-6 sm:p-10"
+                  ref={successRef}
+                  tabIndex={-1}
                   role="status"
-                  aria-live="polite"
                 >
                   <p className="font-display text-xl font-semibold text-navy">Message sent</p>
                   <p className="mt-3 text-base leading-relaxed text-muted">
@@ -129,6 +182,7 @@ export function ContactPage() {
                   data-netlify="true"
                   data-netlify-honeypot="bot-field"
                   onSubmit={handleSubmit}
+                  noValidate
                   className="space-y-6 rounded-2xl bg-surface p-6 sm:p-10"
                 >
                   <input type="hidden" name="form-name" value={content.form.name} />
@@ -145,12 +199,16 @@ export function ContactPage() {
                       </label>
                       <input
                         id="name"
+                        aria-invalid={Boolean(fieldErrors.name)}
+                        aria-describedby={fieldErrors.name ? 'name-error' : undefined}
+                        onChange={() => clearFieldError('name')}
                         name="name"
                         type="text"
                         required
                         autoComplete="name"
-                        className="w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+                        className="w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger"
                       />
+                      <FieldError name="name" errors={fieldErrors} />
                     </div>
                     <div>
                       <label htmlFor="company" className="mb-2 block text-base font-medium text-charcoal">
@@ -161,7 +219,7 @@ export function ContactPage() {
                         name="company"
                         type="text"
                         autoComplete="organization"
-                        className="w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+                        className="w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger"
                       />
                     </div>
                   </div>
@@ -173,12 +231,16 @@ export function ContactPage() {
                       </label>
                       <input
                         id="email"
+                        aria-invalid={Boolean(fieldErrors.email)}
+                        aria-describedby={fieldErrors.email ? 'email-error' : undefined}
+                        onChange={() => clearFieldError('email')}
                         name="email"
                         type="email"
                         required
                         autoComplete="email"
-                        className="w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+                        className="w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger"
                       />
+                      <FieldError name="email" errors={fieldErrors} />
                     </div>
                     <div>
                       <label htmlFor="phone" className="mb-2 block text-base font-medium text-charcoal">
@@ -189,7 +251,7 @@ export function ContactPage() {
                         name="phone"
                         type="tel"
                         autoComplete="tel"
-                        className="w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+                        className="w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger"
                       />
                     </div>
                   </div>
@@ -200,9 +262,12 @@ export function ContactPage() {
                     </label>
                     <select
                       id="help"
+                      aria-invalid={Boolean(fieldErrors.help)}
+                      aria-describedby={fieldErrors.help ? 'help-error' : undefined}
+                      onChange={() => clearFieldError('help')}
                       name="help"
                       required
-                      className="w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+                      className="field-select w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger"
                       defaultValue=""
                     >
                       <option value="" disabled>
@@ -214,6 +279,7 @@ export function ContactPage() {
                         </option>
                       ))}
                     </select>
+                    <FieldError name="help" errors={fieldErrors} />
                   </div>
 
                   <div>
@@ -222,19 +288,23 @@ export function ContactPage() {
                     </label>
                     <textarea
                       id="message"
+                      aria-invalid={Boolean(fieldErrors.message)}
+                      aria-describedby={fieldErrors.message ? 'message-error' : undefined}
+                      onChange={() => clearFieldError('message')}
                       name="message"
                       rows={5}
                       required
-                      className="w-full resize-y rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+                      className="w-full resize-y rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger"
                     />
+                    <FieldError name="message" errors={fieldErrors} />
                   </div>
 
-                  <Button type="submit" variant="primary" disabled={submitting}>
+                  <Button type="submit" variant="primary" disabled={submitting} className="min-w-40">
                     {submitting ? 'Sending...' : content.form.submitLabel}
                   </Button>
 
                   {error && (
-                    <p className="text-base font-medium text-[#a12a1c]" role="alert">
+                    <p className="text-base font-medium text-danger" role="alert">
                       {error}
                     </p>
                   )}
