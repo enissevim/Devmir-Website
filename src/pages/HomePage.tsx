@@ -23,7 +23,7 @@ export function HomePage() {
       <PageMeta {...homeMeta} />
 
       <section className="hero">
-        <img src={hero.image} alt="" width={2000} height={1334} fetchPriority="high" />
+        <img src={hero.image} alt="" width={1938} height={1334} fetchPriority="high" />
         <div className="wrap">
           <div className="hero-copy page-intro">
             <p className="eyebrow !mt-0 !text-[0.77rem]">{hero.eyebrow}</p>
