@@ -35,7 +35,6 @@ export const wearSierraContent = {
       'Batamex',
       'Lusso Beni',
       'Echmeck',
-      'Dore',
       'KRM Home',
       'Odelon',
       'William & Harry',

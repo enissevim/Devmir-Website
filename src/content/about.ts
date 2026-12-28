@@ -2,7 +2,6 @@ import frontImage from '@/assets/images/devmir-front.jpg'
 import showroomImage from '@/assets/images/showroom-wide.jpg'
 import entranceImage from '@/assets/images/sierra-socks-entrance.jpg'
 import sockRacksImage from '@/assets/images/sock-racks.jpg'
-import tradeShowMeeting from '@/assets/images/trade-show-meeting.jpg'
 import tradeShowTeam from '@/assets/images/trade-show-team.jpg'
 import { site } from '@/content/site'
 
@@ -82,10 +81,6 @@ export const aboutContent = {
     headline: 'We like to meet in person.',
     text: 'At trade shows, you can see the socks, feel the yarn, and sit down with us to talk through what you need.',
     photos: [
-      {
-        src: tradeShowMeeting,
-        alt: 'A meeting around a table at our trade show booth, under the Sierra Socks and Dore signs',
-      },
       {
         src: tradeShowTeam,
         alt: 'Three people at a table with laptops in the Sierra Socks trade show booth',

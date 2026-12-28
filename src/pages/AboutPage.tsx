@@ -67,7 +67,7 @@ export function AboutPage() {
 
       <Section cream>
         <div className="grid items-center gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="sm:max-lg:col-span-2 lg:pr-6">
+          <div className="lg:col-span-2 lg:max-w-[640px]">
             <p className="eyebrow">{tradeShows.eyebrow}</p>
             <h2>{tradeShows.headline}</h2>
             <p className="mt-5">{tradeShows.text}</p>
