@@ -1,5 +1,5 @@
-import fabricImage from '@/assets/images/fabric-samples.jpg'
-import millImage from '@/assets/images/knitting-mill.jpg'
+import entranceImage from '@/assets/images/devmir-entrance.jpg'
+import showroomImage from '@/assets/images/showroom.jpg'
 import warehouseImage from '@/assets/images/warehouse.jpg'
 import { site } from '@/content/site'
 
@@ -18,7 +18,7 @@ export const homeContent = {
     headline: 'From manufacturing to',
     headlineGold: 'marketplace.',
     text: 'More than 20 years of textile expertise, connecting global manufacturing with U.S. wholesale, retail, and e-commerce.',
-    image: millImage,
+    image: entranceImage,
   },
 
   stats: [
@@ -35,7 +35,7 @@ export const homeContent = {
       'We have spent more than two decades working with textiles, from manufacturing and international trade to retail and customer fulfillment. We understand the challenges of making a product as well as what it takes to sell it.',
       'That combination makes Devmir an experienced partner for businesses looking to bring quality products to the American marketplace.',
     ],
-    photo: { src: fabricImage, alt: 'Hands checking knitted fabric beside cones of yarn' },
+    photo: { src: showroomImage, alt: 'Folded shirts, scarves, and accessories in the Devmir showroom' },
   },
 
   whatWeDo: {

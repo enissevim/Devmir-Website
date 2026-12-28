@@ -1,4 +1,4 @@
-import fabricImage from '@/assets/images/fabric-samples.jpg'
+import packagingImage from '@/assets/images/sock-packaging.jpg'
 import { site } from '@/content/site'
 
 export const capabilitiesMeta = {
@@ -29,7 +29,7 @@ export const capabilitiesContent = {
       'RFID labeling when required',
       'Quality inspections and production coordination',
     ],
-    photo: { src: fabricImage, alt: 'Hands checking knitted fabric beside cones of yarn' },
+    photo: { src: packagingImage, alt: 'Packaged and labeled Sierra Socks on display' },
   },
   journey: {
     eyebrow: 'The product journey',

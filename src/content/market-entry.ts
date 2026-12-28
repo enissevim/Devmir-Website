@@ -1,4 +1,4 @@
-import aerialImage from '@/assets/images/devmir-aerial.jpg'
+import streetImage from '@/assets/images/devmir-street.jpg'
 import { site } from '@/content/site'
 
 export const marketEntryMeta = {
@@ -17,8 +17,9 @@ export const marketEntryContent = {
     paragraph:
       'Before helping others enter the U.S. market, we built brands, sold through retail and marketplaces, and learned what it takes day to day. Now we help established international manufacturers and brands find their place in the U.S.',
     photo: {
-      src: aerialImage,
-      alt: 'The Devmir offices and warehouse in Pittsboro, seen from above',
+      src: streetImage,
+      alt: 'The Devmir building in Pittsboro, seen from the street',
+      position: '100% 50%',
     },
   },
 

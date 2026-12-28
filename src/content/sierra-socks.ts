@@ -1,4 +1,4 @@
-import storeImage from '@/assets/images/sierra-socks-store.jpg'
+import sockWallImage from '@/assets/images/sock-wall.jpg'
 import wallImage from '@/assets/images/sierra-socks-wall.jpg'
 import { site } from '@/content/site'
 
@@ -52,7 +52,7 @@ export const sierraSocksContent = {
       'Baby and kids socks',
       'Hiking and outdoor socks',
     ],
-    photo: { src: storeImage, alt: 'A Sierra Socks display inside a retail store', position: '50% 30%' },
+    photo: { src: sockWallImage, alt: 'Patterned Sierra Socks on display in the Devmir showroom' },
   },
   cta: {
     title: 'Looking for a legwear partner?',

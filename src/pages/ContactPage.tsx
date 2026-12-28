@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useSearchParams } from 'react-router-dom'
 import { PageMeta } from '@/components/seo/PageMeta'
+import signImage from '@/assets/images/devmir-sign.jpg'
 import { PageHero, Section } from '@/components/ui/Blocks'
 import { SmartLink } from '@/components/ui/Btn'
 import { submitNetlifyForm } from '@/lib/netlifyForm'
@@ -134,7 +135,14 @@ export function ContactPage() {
               <p className="eyebrow">{content.intro.eyebrow}</p>
               <h2 className="!text-[2.6rem]">{content.intro.title}</h2>
               <p className="subhead">{content.intro.text}</p>
-              <address className="cream mt-7 p-7 not-italic">
+              <img
+                src={signImage}
+                alt="The Devmir sign beside the front door at number 136"
+                width={1100}
+                height={733}
+                className="mt-7 h-auto w-full"
+              />
+              <address className="cream p-7 not-italic">
                 <h3>{contact.company}</h3>
                 <p className="mt-2">
                   {contact.address.street}

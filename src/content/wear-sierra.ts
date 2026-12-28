@@ -1,4 +1,4 @@
-import tableclothImage from '@/assets/images/wear-sierra-tablecloth.jpg'
+import displayImage from '@/assets/images/showroom-display.jpg'
 import { site } from '@/content/site'
 
 export const wearSierraMeta = {
@@ -23,7 +23,7 @@ export const wearSierraContent = {
       "Wear Sierra is Devmir's consumer-facing e-commerce brand, spanning apparel, footwear, legwear, accessories, home and bath, and lifestyle collections.",
       'We bring decades of textile experience to product selection, merchandising, catalog development, digital retail, and customer fulfillment. Our model creates opportunities for brands and manufacturers to reach U.S. shoppers.',
     ],
-    photo: { src: tableclothImage, alt: 'A lemon print tablecloth on a dining table' },
+    photo: { src: displayImage, alt: 'Apparel, table linens, and aprons displayed in the Devmir showroom' },
   },
   network: { eyebrow: 'Our platform network', title: 'Reach customers where they shop.' },
   brands: {

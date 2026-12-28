@@ -1,4 +1,4 @@
-import beddingImage from '@/assets/images/wear-sierra-bedding.jpg'
+import apparelImage from '@/assets/images/showroom-apparel.jpg'
 import { site } from '@/content/site'
 
 export const marketplacesMeta = {
@@ -29,7 +29,7 @@ export const marketplacesContent = {
       'Wear Sierra is our multi-category e-commerce business, bringing together our own products and more than 20 brands across apparel, footwear, accessories, home, and other lifestyle categories.',
       'We run our own Shopify store alongside marketplace listings, so we know what each channel asks of a product.',
     ],
-    photo: { src: beddingImage, alt: 'A bed made up with a white cotton comforter' },
+    photo: { src: apparelImage, alt: 'Knit sweaters, polo shirts, and T-shirts in the Devmir showroom' },
   },
   expertise: {
     eyebrow: 'Operational expertise',

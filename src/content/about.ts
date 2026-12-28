@@ -1,4 +1,7 @@
-import buildingImage from '@/assets/images/devmir-building.jpg'
+import frontImage from '@/assets/images/devmir-front.jpg'
+import showroomImage from '@/assets/images/showroom-wide.jpg'
+import entranceImage from '@/assets/images/sierra-socks-entrance.jpg'
+import sockWallImage from '@/assets/images/sock-wall.jpg'
 import tradeShowMeeting from '@/assets/images/trade-show-meeting.jpg'
 import tradeShowTeam from '@/assets/images/trade-show-team.jpg'
 import { site } from '@/content/site'
@@ -27,9 +30,8 @@ export const aboutContent = {
       "We didn't learn the market from the outside. We learned it by doing the work, one product and one order at a time.",
     ],
     photo: {
-      src: buildingImage,
+      src: frontImage,
       alt: 'The Devmir building in Pittsboro, North Carolina',
-      position: '80% 50%',
     },
   },
 
@@ -68,6 +70,11 @@ export const aboutContent = {
     src: '/media/wear-sierra-about-us.mp4',
     poster: '/media/wear-sierra-about-us-poster.jpg',
     label: 'Video tour of the Devmir offices, showroom, and warehouse (no sound)',
+    photos: [
+      { src: entranceImage, alt: 'The Sierra Socks entrance at the Devmir building' },
+      { src: showroomImage, alt: 'Sweaters, scarves, and socks in the Devmir showroom' },
+      { src: sockWallImage, alt: 'Patterned Sierra Socks on display in the showroom' },
+    ],
   },
 
   tradeShows: {

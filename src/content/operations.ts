@@ -1,4 +1,4 @@
-import millImage from '@/assets/images/knitting-mill.jpg'
+import textilesImage from '@/assets/images/showroom-textiles.jpg'
 import warehouseImage from '@/assets/images/warehouse-textiles.jpg'
 import { site } from '@/content/site'
 
@@ -29,7 +29,7 @@ export const operationsContent = {
       'Factory-level inspection coordination',
       'Export readiness and international logistics',
     ],
-    photo: { src: millImage, alt: 'Circular knitting machines in a textile mill', position: '78% 50%' },
+    photo: { src: textilesImage, alt: 'Woven scarves and folded textiles in the Devmir showroom' },
   },
   us: {
     eyebrow: 'U.S. infrastructure',

@@ -55,7 +55,6 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} {contact.company} All rights reserved.
           </span>
-          <span>{footer.imageNote}</span>
         </div>
       </div>
     </footer>

@@ -51,8 +51,6 @@ export const site = {
       { label: 'Shop Sierra Socks', href: 'https://www.sierrasocks.com/' },
       { label: 'Shop Wear Sierra', href: 'https://www.wearsierra.com/' },
     ],
-    imageNote:
-      'The knitting mill and fabric sample pictures are illustrations and do not show Devmir facilities.',
   },
 } as const
 

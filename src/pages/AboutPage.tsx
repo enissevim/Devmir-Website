@@ -51,6 +51,18 @@ export function AboutPage() {
           aria-label={video.label}
           className="aspect-video h-auto w-full bg-deep object-contain"
         />
+        <div className="mt-6 grid gap-6 sm:grid-cols-3">
+          {video.photos.map((photo) => (
+            <img
+              key={photo.src}
+              src={photo.src}
+              alt={photo.alt}
+              className="aspect-[3/2] w-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
+        </div>
       </Section>
 
       <Section cream>
