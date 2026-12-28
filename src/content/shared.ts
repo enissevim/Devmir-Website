@@ -7,7 +7,7 @@ export const whereWeSell = {
   stripLabel: 'Retailers we sell through',
   retailers: ["Kohl's", 'Target', 'JCPenney', 'Amazon', 'Walmart'],
   caption:
-    'Selected channels. Our U.S. network also includes additional retail, e-commerce, wholesale, and private-label relationships.',
+    'Selected from more than 10 sales channels. Our U.S. network also includes additional retail, e-commerce, wholesale, and private-label relationships.',
 } as const
 
 export const contactBand = {
@@ -17,13 +17,13 @@ export const contactBand = {
 } as const
 
 export const channels = {
-  headline: 'Where our products sell',
-  text: 'We sell through our own stores and through national retailers and marketplaces, and we keep adding new ways for shoppers to find us.',
+  headline: 'We sell through more than 10 channels',
+  text: 'Our products sell in our own stores and through national retailers and online marketplaces, and we keep adding new ways for shoppers to find us.',
   groups: [
     { title: 'Our own online stores', items: ['WearSierra.com', 'SierraSocks.com'] },
     {
       title: 'Retailers and marketplaces',
-      items: ['Amazon', 'Walmart', 'Target', "Kohl's", 'JCPenney'],
+      items: ['Amazon', 'Walmart', 'Target', "Kohl's", 'JCPenney', 'And more'],
     },
     { title: 'What we are building toward', items: ['Google Shopping', 'AI-assisted shopping'] },
   ],

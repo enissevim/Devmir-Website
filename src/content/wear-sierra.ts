@@ -16,7 +16,7 @@ export const wearSierraContent = {
   hero: {
     headline: 'Wear Sierra: our marketplace for the whole family.',
     paragraph:
-      'Apparel, accessories, footwear, legwear, and home textiles in one online store. We sell our own products next to brands we have chosen, and we run every part of it ourselves.',
+      'Apparel, accessories, footwear, legwear, and home textiles in one online store. We sell our own products as part of a selection of more than 20 brands, and we run every part of it ourselves.',
     primaryCta: { label: 'Sell with us', href: '/contact/' },
     secondaryCta: { label: 'Visit the store', href: 'https://www.wearsierra.com/' },
     photos: {
@@ -50,9 +50,29 @@ export const wearSierraContent = {
   },
 
   brands: {
-    headline: 'Our products, and brands we believe in',
+    headline: 'More than 20 brands in one place',
     text: 'We carry our own lines and give independent brands a way to reach U.S. shoppers without building a store, warehouse, or team here first.',
-    items: ['Marezze', 'Batamex', 'Lusso Beni', 'Echmeck', 'Dore', 'KRM Home', 'Odelon', 'William & Harry'],
+    items: [
+      'Marezze',
+      'Batamex',
+      'Lusso Beni',
+      'Echmeck',
+      'Dore',
+      'KRM Home',
+      'Odelon',
+      'William & Harry',
+      'Modafabrik',
+      'Shop2BCool',
+      'D2 Home',
+      'En-Soi',
+      'Anyco',
+      'Fir Design',
+      'Ozidesign',
+      'Penti',
+      'Kurt River',
+      'Ozzy Mini Kids',
+    ],
+    note: 'Along with Sierra Socks, Wear Sierra, and others.',
     cta: { label: 'Bring your brand to the U.S.', href: '/u-s-market-entry/' },
   },
 

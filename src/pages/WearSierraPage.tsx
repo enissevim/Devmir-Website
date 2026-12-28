@@ -49,13 +49,14 @@ export function WearSierraPage() {
               </Button>
             }
           >
-            <ul className="grid grid-cols-2 gap-x-12 font-display text-xl font-semibold text-navy">
+            <ul className="grid grid-cols-2 gap-x-8 font-display text-lg sm:grid-cols-3 lg:gap-x-10 font-semibold text-navy">
               {brands.items.map((item) => (
-                <li key={item} className="border-t border-border py-5">
+                <li key={item} className="border-t border-border py-4">
                   {item}
                 </li>
               ))}
             </ul>
+            <p className="mt-5 text-base text-muted">{brands.note}</p>
           </SplitList>
         </Container>
       </Section>

@@ -141,7 +141,7 @@ export const homeContent = {
       },
       {
         name: 'Wear Sierra',
-        text: 'Our online marketplace for clothing, accessories, and home goods, with our own products alongside brands we believe in.',
+        text: 'Our online marketplace for clothing, accessories, and home goods, with more than 20 brands, including our own.',
         logo: wearSierraLogo,
         logoHeight: 122,
         image: tableclothImage,
