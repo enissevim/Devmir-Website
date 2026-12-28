@@ -4,8 +4,7 @@ import { SiteLayout } from '@/components/layout/SiteLayout'
 import { AboutPage } from '@/pages/AboutPage'
 import { ContactPage } from '@/pages/ContactPage'
 import { HomePage } from '@/pages/HomePage'
-import { MarketEntryPage } from '@/pages/MarketEntryPage'
-import { RetailersPartnersPage } from '@/pages/RetailersPartnersPage'
+import { WhatWeDoPage } from '@/pages/WhatWeDoPage'
 
 export function App() {
   return (
@@ -14,10 +13,24 @@ export function App() {
       <SiteLayout>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/u-s-market-entry" element={<MarketEntryPage />} />
-          <Route path="/u-s-market-entry/" element={<MarketEntryPage />} />
-          <Route path="/u-s-retailers-partners" element={<RetailersPartnersPage />} />
-          <Route path="/u-s-retailers-partners/" element={<RetailersPartnersPage />} />
+          <Route
+            path="/u-s-market-entry"
+            element={<Navigate to="/what-we-do/#manufacturers" replace />}
+          />
+          <Route
+            path="/u-s-market-entry/"
+            element={<Navigate to="/what-we-do/#manufacturers" replace />}
+          />
+          <Route
+            path="/u-s-retailers-partners"
+            element={<Navigate to="/what-we-do/#retailers" replace />}
+          />
+          <Route
+            path="/u-s-retailers-partners/"
+            element={<Navigate to="/what-we-do/#retailers" replace />}
+          />
+          <Route path="/what-we-do" element={<WhatWeDoPage />} />
+          <Route path="/what-we-do/" element={<WhatWeDoPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/about/" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />

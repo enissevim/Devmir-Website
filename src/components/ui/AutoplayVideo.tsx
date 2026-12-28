@@ -3,10 +3,11 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 
 interface AutoplayVideoProps {
   src: string
+  poster?: string
   className?: string
 }
 
-export function AutoplayVideo({ src, className = '' }: AutoplayVideoProps) {
+export function AutoplayVideo({ src, poster, className = '' }: AutoplayVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const prefersReducedMotion = usePrefersReducedMotion()
 
@@ -21,12 +22,15 @@ export function AutoplayVideo({ src, className = '' }: AutoplayVideoProps) {
     }
   }, [prefersReducedMotion, src])
 
-  if (prefersReducedMotion) return null
+  if (prefersReducedMotion) {
+    return poster ? <img src={poster} alt="" className={className} /> : null
+  }
 
   return (
     <video
       ref={videoRef}
       src={src}
+      poster={poster}
       autoPlay
       loop
       muted

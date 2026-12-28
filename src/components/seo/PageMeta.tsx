@@ -14,7 +14,7 @@ export function PageMeta({ title, description, path, image, imageAlt }: PageMeta
   const canonicalPath = normalizeInternalPath(path)
   const url = `${site.url}${canonicalPath === '/' ? '' : canonicalPath}`
   const ogImage = image ?? `${site.url}/og-default.jpg`
-  const ogImageAlt = imageAlt ?? 'Devmir: Connecting Quality Manufacturing with the U.S. Market'
+  const ogImageAlt = imageAlt ?? 'Devmir Legwear, the company behind Sierra Socks and Wear Sierra'
 
   const organizationSchema = {
     '@context': 'https://schema.org',

@@ -2,8 +2,8 @@ export const site = {
   name: 'Devmir Legwear Inc.',
   shortName: 'Devmir',
   url: 'https://devmir.com',
-  tagline: 'From manufacturing to the customer.',
-  positioning: 'From manufacturing to the customer.',
+  tagline: 'The company behind Sierra Socks and Wear Sierra.',
+  positioning: 'The company behind Sierra Socks and Wear Sierra.',
 
   contact: {
     company: 'Devmir Legwear Inc.',
@@ -21,18 +21,16 @@ export const site = {
   },
 
   nav: [
-    { label: 'U.S. Market Entry', href: '/u-s-market-entry/' },
-    { label: 'Retailers & Partners', href: '/u-s-retailers-partners/' },
+    { label: 'Our Brands', href: '/#our-brands' },
+    { label: 'What We Do', href: '/what-we-do/' },
     { label: 'About', href: '/about/' },
-    { label: 'Brands', href: '/#our-brands' },
   ],
 
   footer: {
     nav: [
-      { label: 'U.S. Market Entry', href: '/u-s-market-entry/' },
-      { label: 'Retailers & Partners', href: '/u-s-retailers-partners/' },
+      { label: 'Our Brands', href: '/#our-brands' },
+      { label: 'What We Do', href: '/what-we-do/' },
       { label: 'About', href: '/about/' },
-      { label: 'Brands', href: '/#our-brands' },
       { label: 'Contact', href: '/contact/' },
     ],
     brands: [

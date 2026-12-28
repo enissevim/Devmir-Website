@@ -1,5 +1,5 @@
 interface SectionHeaderProps {
-  eyebrow: string
+  eyebrow?: string
   title: string
   id?: string
   className?: string
@@ -21,10 +21,10 @@ export function SectionHeader({
 
   return (
     <div className={`${alignClass} ${className}`}>
-      <p className={`type-label ${eyebrowColor}`}>{eyebrow}</p>
+      {eyebrow && <p className={`mb-4 type-label ${eyebrowColor}`}>{eyebrow}</p>}
       <h2
         id={id}
-        className={`mt-4 font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-balance ${titleColor}`}
+        className={`font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-balance ${titleColor}`}
       >
         {title}
       </h2>

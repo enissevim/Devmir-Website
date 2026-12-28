@@ -3,6 +3,16 @@
   publish = "dist"
 
 [[redirects]]
+  from = "/u-s-market-entry"
+  to = "/what-we-do/"
+  status = 301
+
+[[redirects]]
+  from = "/u-s-retailers-partners"
+  to = "/what-we-do/"
+  status = 301
+
+[[redirects]]
   from = "/about-us"
   to = "/about/"
   status = 301

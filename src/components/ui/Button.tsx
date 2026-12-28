@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { normalizeInternalPath } from '@/lib/paths'
 
-type ButtonVariant = 'primary' | 'primary-outline' | 'green-light' | 'secondary' | 'outline-light' | 'text'
+type ButtonVariant = 'primary' | 'primary-outline' | 'green-light' | 'secondary' | 'outline-light' | 'light' | 'text'
 
 interface ButtonBaseProps {
   children: ReactNode
@@ -36,6 +36,8 @@ const variantClasses: Record<ButtonVariant, string> = {
     'bg-white text-navy border border-border hover:border-accent focus-visible:ring-accent',
   'outline-light':
     'bg-transparent text-white border border-white/40 hover:bg-white/10 focus-visible:ring-white',
+  light:
+    'bg-white text-accent border border-white hover:bg-white/90 focus-visible:ring-white focus-visible:ring-offset-accent',
   text: 'bg-transparent text-accent hover:text-accent-hover underline-offset-4 hover:underline p-0 border-0',
 }
 
