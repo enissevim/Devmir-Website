@@ -23,7 +23,7 @@ export const channels = {
     { title: 'Our own online stores', items: ['WearSierra.com', 'SierraSocks.com'] },
     {
       title: 'Retailers and marketplaces',
-      items: ['Amazon', 'Walmart', 'Target', "Kohl's", 'JCPenney', 'And more'],
+      items: ['Amazon', 'Walmart', 'Target', "Kohl's", 'JCPenney', 'Wayfair', 'Etsy', 'And more'],
     },
     { title: 'What we are building toward', items: ['Google Shopping', 'AI-assisted shopping'] },
   ],
