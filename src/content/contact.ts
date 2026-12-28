@@ -11,9 +11,9 @@ export const contactMeta = {
 
 export const contactContent = {
   hero: {
-    headline: 'Get in touch.',
+    headline: "Let's start a conversation.",
     paragraph:
-      "Tell us what you're working on, or just ask a question. A real person in Pittsboro will read it.",
+      "Have a product you'd like to bring to the U.S.? Looking for a manufacturing or sourcing partner? Interested in retail, wholesale, or e-commerce? Tell us a little about what you're working on.",
   },
 
   form: {

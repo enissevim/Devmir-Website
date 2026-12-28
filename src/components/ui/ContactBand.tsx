@@ -5,7 +5,15 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { contactBand } from '@/content/shared'
 import { site } from '@/content/site'
 
-export function ContactBand() {
+interface ContactBandProps {
+  headline?: string
+  line?: string
+}
+
+export function ContactBand({
+  headline = contactBand.headline,
+  line = contactBand.line,
+}: ContactBandProps) {
   const { contact } = site
 
   return (
@@ -14,11 +22,11 @@ export function ContactBand() {
         <div className="mx-auto max-w-2xl text-center">
           <SectionHeader
             id="contact-band-heading"
-            title={contactBand.headline}
+            title={headline}
             align="center"
             light
           />
-          <p className="mt-5 type-body text-on-deep">{contactBand.line}</p>
+          <p className="mt-5 type-body text-on-deep">{line}</p>
           <div className="mt-9">
             <Button as="a" href={contactBand.cta.href} variant="light">
               {contactBand.cta.label}

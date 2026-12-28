@@ -2,32 +2,118 @@ import showroomImage from '@/assets/images/showroom.jpg'
 import warehouseImage from '@/assets/images/warehouse.jpg'
 import sierraSocksLogo from '@/assets/images/sierra-socks-logo.png'
 import wearSierraLogo from '@/assets/images/wear-sierra-logo.png'
+import storeImage from '@/assets/images/sierra-socks-store.jpg'
 import tableclothImage from '@/assets/images/wear-sierra-tablecloth.jpg'
 import dotsImage from '@/assets/images/sierra-socks-dots.jpg'
 import buildingImage from '@/assets/images/devmir-building.jpg'
 import { site } from '@/content/site'
 
 export const homeMeta = {
-  title: 'Devmir Legwear | The Company Behind Sierra Socks and Wear Sierra',
+  title: 'Devmir | Built on Relationships Across Manufacturing and U.S. Retail',
   description:
-    'Devmir Legwear is the Pittsboro, North Carolina company behind Sierra Socks and Wear Sierra. Making, selling, and shipping since 2002.',
+    'Devmir Legwear Inc. works across manufacturing, sourcing, U.S. retail, e-commerce, and fulfillment from Pittsboro, North Carolina. Brands include Sierra Socks and Wear Sierra.',
   path: '/',
   image: `${site.url}/og-default.jpg`,
-  imageAlt: 'Devmir Legwear, the company behind Sierra Socks and Wear Sierra',
+  imageAlt: 'Devmir: Built on relationships',
 }
 
 export const homeContent = {
   hero: {
-    headline: 'In the business of everyday goods since 2002.',
+    headline: 'Built on relationships.',
     paragraph:
-      "Devmir Legwear is a family of two brands, Sierra Socks and Wear Sierra. We make, sell, and ship products for everyday life, and we're based in Pittsboro, North Carolina.",
-    primaryCta: { label: 'Work with us', href: '/contact/' },
-    secondaryCta: { label: 'About the company', href: '/about/' },
+      "Since 2002, we've worked across the product journey, from manufacturing and sourcing to retail, e-commerce, and fulfillment. We build our own brands, and we help others bring their products into the U.S. market.",
+    primaryCta: { label: "I'm a manufacturer or brand", href: '/u-s-market-entry/' },
+    secondaryCta: { label: "I'm a retailer or buyer", href: '/u-s-retailers-partners/' },
     photos: {
       showroom: { src: showroomImage, alt: 'A wall of colorful socks in the Devmir showroom' },
       warehouse: { src: warehouseImage, alt: 'Shelves of boxed products in the Devmir warehouse' },
       building: { src: buildingImage, alt: 'The Devmir building in Pittsboro, North Carolina' },
     },
+  },
+
+  bothSides: {
+    headline: 'We know both sides of the product.',
+    intro: "From the factory floor to the store shelf, we've done the work ourselves.",
+    sides: [
+      {
+        title: 'Making',
+        text: 'From idea to finished product',
+        items: [
+          'Product development',
+          'Sourcing',
+          'Manufacturing and production',
+          'International partnerships',
+        ],
+      },
+      {
+        title: 'Selling',
+        text: 'From warehouse to customer',
+        items: ['Wholesale', 'U.S. retail', 'E-commerce and marketplaces', 'Fulfillment'],
+      },
+    ],
+    closing:
+      'More than 20 years on both sides means we know where products get stuck, and how to keep them moving.',
+  },
+
+  marketEntry: {
+    headline: 'Making a product is one challenge. Entering the U.S. market is another.',
+    text: "We built brands, sold through retail and marketplaces, and learned what it takes day to day. Now we help established international manufacturers and brands find their place in the U.S.",
+    steps: [
+      {
+        title: 'Strategy',
+        text: 'Market assessment, positioning, pricing, and a practical plan for entry.',
+      },
+      {
+        title: 'Channels',
+        text: 'Retailers, marketplaces, distributors, wholesalers, and private-label customers.',
+      },
+      {
+        title: 'Operations',
+        text: 'U.S.-based warehousing, inventory, fulfillment, shipping, and customer service.',
+      },
+      {
+        title: 'Growth',
+        text: 'Marketplace management, retail coordination, and inventory planning as you grow.',
+      },
+    ],
+    cta: { label: 'See U.S. market entry', href: '/u-s-market-entry/' },
+  },
+
+  whoWeWorkWith: {
+    headline: "We've built, sold, and shipped products.",
+    text: 'Today, we work with domestic and international manufacturers, retailers, wholesale customers, and e-commerce businesses, helping bring products and ideas into the U.S. market.',
+    items: [
+      {
+        title: 'Manufacturers',
+        text: 'A U.S. team to find customers, meet buyer requirements, and handle the work on the ground.',
+      },
+      {
+        title: 'Brands',
+        text: "Building, positioning, and selling in the U.S. is work we've done ourselves.",
+      },
+      {
+        title: 'Retailers and buyers',
+        text: 'Buyer relationships, retail operations, and what it takes to get on shelf.',
+      },
+      {
+        title: 'Wholesale customers',
+        text: 'Distribution, wholesale relationships, and getting product to market at scale.',
+      },
+    ],
+  },
+
+  retailers: {
+    headline: 'Reliable supply for U.S. retailers and buyers',
+    text: 'We combine international sourcing relationships with hands-on U.S. retail and marketplace experience, from a single product program to a broader supply partnership.',
+    items: [
+      'Product sourcing and development',
+      'Private-label programs',
+      'Retail and marketplace programs',
+      'U.S. warehousing and fulfillment',
+    ],
+    image: storeImage,
+    imageAlt: 'A Sierra Socks display inside a retail store',
+    cta: { label: 'See retailers and partners', href: '/u-s-retailers-partners/' },
   },
 
   ourBrands: {
@@ -40,6 +126,7 @@ export const homeContent = {
         logoHeight: 135,
         image: dotsImage,
         href: 'https://www.sierrasocks.com/',
+        channels: 'Wholesale, private label, retail, and direct to customers',
         cta: 'Visit Sierra Socks',
       },
       {
@@ -49,40 +136,19 @@ export const homeContent = {
         logoHeight: 122,
         image: tableclothImage,
         href: 'https://www.wearsierra.com/',
+        channels: 'E-commerce, marketplace, and product development',
         cta: 'Visit Wear Sierra',
       },
-    ],
-  },
-
-  whatWeDo: {
-    headline: 'What we do',
-    items: [
-      {
-        title: 'Make',
-        text: "We develop products with manufacturers we've known for years, many of them in Turkey.",
-      },
-      {
-        title: 'Sell',
-        text: 'We supply retailers, run our own online stores, and create private-label lines.',
-      },
-      {
-        title: 'Ship',
-        text: 'We store, pack, and send orders from the U.S.',
-      },
-    ],
-    prompt: 'Want to work with us?',
-    links: [
-      { label: 'Manufacturers and brands', href: '/what-we-do/#manufacturers' },
-      { label: 'Retailers and buyers', href: '/what-we-do/#retailers' },
     ],
   },
 
   ourStory: {
     headline: 'Our story',
     paragraphs: [
-      'Devmir began in 2002 with socks and wholesale buyers who cared about quality. Socks led to manufacturing, then to brands of our own, then to stores and online shops across the country.',
-      "We're still in Pittsboro, and we still learn this business one order at a time.",
+      'Devmir was founded in Pittsboro, North Carolina, in 2002, working with legwear and wholesale buyers who cared about quality and consistency. Socks led us into manufacturing, our own brands, retail shelves, and online orders, all within the same company.',
     ],
+    quote:
+      "We didn't learn the market from the outside. We learned it by doing the work, one product and one order at a time.",
     video: {
       // Starts just after the title card
       src: '/media/wear-sierra-about-us.mp4#t=2.8',

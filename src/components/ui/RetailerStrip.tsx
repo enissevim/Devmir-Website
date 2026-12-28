@@ -1,7 +1,7 @@
 import { Container } from '@/components/ui/Container'
 import { whereWeSell } from '@/content/shared'
 
-export function RetailerStrip() {
+export function RetailerStrip({ caption = false }: { caption?: boolean }) {
   return (
     <div className="bg-white py-8 lg:py-10">
       <Container className="flex flex-col gap-x-10 gap-y-4 lg:flex-row lg:items-baseline lg:justify-between">
@@ -14,6 +14,11 @@ export function RetailerStrip() {
           ))}
         </ul>
       </Container>
+      {caption && (
+        <Container>
+          <p className="mt-6 text-base text-muted">{whereWeSell.caption}</p>
+        </Container>
+      )}
     </div>
   )
 }

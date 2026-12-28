@@ -2,15 +2,11 @@
   command = "npm run build"
   publish = "dist"
 
+# Not to a service page: browsers may have cached the old redirect the other way.
 [[redirects]]
-  from = "/u-s-market-entry"
-  to = "/what-we-do/"
-  status = 301
-
-[[redirects]]
-  from = "/u-s-retailers-partners"
-  to = "/what-we-do/"
-  status = 301
+  from = "/what-we-do"
+  to = "/"
+  status = 302
 
 [[redirects]]
   from = "/about-us"

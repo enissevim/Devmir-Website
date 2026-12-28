@@ -4,14 +4,14 @@ export const givingBack = {
 } as const
 
 export const whereWeSell = {
-  headline: 'Where we sell',
   stripLabel: 'Retailers we sell through',
   retailers: ["Kohl's", 'Target', 'JCPenney', 'Amazon', 'Walmart'],
-  caption: 'Along with other retailers, wholesale customers, and our own online stores.',
+  caption:
+    'Selected channels. Our U.S. network also includes additional retail, e-commerce, wholesale, and private-label relationships.',
 } as const
 
 export const contactBand = {
-  headline: 'Come talk to us.',
-  line: "Tell us what you're working on. A real person in Pittsboro will read it.",
-  cta: { label: 'Send a note', href: '/contact/' },
+  headline: "We're here to talk.",
+  line: "A Pittsboro, North Carolina team. Tell us what you're building.",
+  cta: { label: "Let's talk", href: '/contact/' },
 } as const

@@ -1,14 +1,17 @@
 import { PageMeta } from '@/components/seo/PageMeta'
+import { Button } from '@/components/ui/Button'
 import { ContactBand } from '@/components/ui/ContactBand'
 import { Container } from '@/components/ui/Container'
 import { GivingBack } from '@/components/ui/GivingBack'
 import { PageIntro } from '@/components/ui/PageIntro'
+import { PlainList } from '@/components/ui/PlainList'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
+import { SplitList } from '@/components/ui/SplitList'
 import { aboutContent, aboutMeta } from '@/content/about'
 
 export function AboutPage() {
-  const { hero, video, timeline, values } = aboutContent
+  const { hero, video, story, makingSelling, values, workWithUs } = aboutContent
 
   return (
     <>
@@ -57,19 +60,35 @@ export function AboutPage() {
         </Container>
       </Section>
 
-      <Section variant="white" className="pt-0 lg:pt-0" ariaLabelledby="timeline-heading">
+      <Section variant="surface" ariaLabelledby="story-heading">
         <Container>
-          <div>
-            <SectionHeader id="timeline-heading" title={timeline.headline} />
-            <ol className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-3">
-              {timeline.steps.map((step) => (
-                <li key={step.year} className="border-t-2 border-accent pt-6">
-                  <p className="font-display text-3xl font-semibold text-accent">{step.year}</p>
-                  <p className="mt-3 type-body text-muted">{step.text}</p>
-                </li>
-              ))}
-            </ol>
+          <div className="max-w-[44rem]">
+            <SectionHeader id="story-heading" title={story.headline} />
+            <p className="mt-5 type-body text-muted">{story.paragraph}</p>
           </div>
+          <ol className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-6">
+            {story.steps.map((step, index) => (
+              <li key={step} className="border-t-2 border-accent pt-4">
+                <p className="font-display text-lg font-semibold leading-snug text-navy">{step}</p>
+                {index === 0 && <p className="mt-1 text-base text-muted">2002</p>}
+              </li>
+            ))}
+          </ol>
+          <blockquote className="mt-14 max-w-[46rem] font-display text-2xl font-semibold leading-snug text-navy text-balance">
+            {story.quote}
+          </blockquote>
+        </Container>
+      </Section>
+
+      <Section variant="white" ariaLabelledby="making-selling-heading">
+        <Container>
+          <SplitList
+            id="making-selling-heading"
+            title={makingSelling.headline}
+            text={makingSelling.text}
+          >
+            <PlainList items={makingSelling.items} columns={2} />
+          </SplitList>
         </Container>
       </Section>
 
@@ -103,6 +122,25 @@ export function AboutPage() {
       </Section>
 
       <GivingBack />
+
+      <Section variant="white" ariaLabelledby="work-with-us-heading">
+        <Container>
+          <SectionHeader id="work-with-us-heading" title={workWithUs.headline} />
+          <div className="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
+            {workWithUs.cards.map((card) => (
+              <div key={card.title} className="border-t border-border pt-6">
+                <h3 className="font-display text-2xl font-semibold text-navy">{card.title}</h3>
+                <p className="mt-3 max-w-[34rem] type-body text-muted">{card.text}</p>
+                <div className="mt-6">
+                  <Button as="a" href={card.cta.href} variant="secondary">
+                    {card.cta.label}
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </Section>
       <ContactBand />
     </>
   )

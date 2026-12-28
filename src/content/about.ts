@@ -5,7 +5,7 @@ import { site } from '@/content/site'
 export const aboutMeta = {
   title: 'About Devmir Legwear | Pittsboro, North Carolina Since 2002',
   description:
-    'Devmir Legwear began in Pittsboro, North Carolina, in 2002 with socks. Today we run Sierra Socks and Wear Sierra, and make, sell, and ship across the U.S.',
+    'Devmir was founded in Pittsboro, North Carolina, in 2002. From legwear and wholesale into manufacturing, brands, retail, e-commerce, and U.S. fulfillment, all within the same company.',
   path: '/about/',
   image: `${site.url}/og-about.jpg`,
   imageAlt: 'About Devmir Legwear Inc., established in 2002',
@@ -31,14 +31,33 @@ export const aboutContent = {
     label: 'Video tour of the Devmir offices, showroom, and warehouse (no sound)',
   },
 
-  timeline: {
-    headline: 'How we grew',
+  story: {
+    headline: 'Founded in legwear. Built through experience.',
+    paragraph:
+      'Over the years, we grew from legwear and wholesale into manufacturing, our own brands, retail, e-commerce, and U.S. fulfillment.',
     steps: [
-      { year: '2002', text: 'Devmir opens in Pittsboro, selling socks to wholesale buyers.' },
-      { year: '2008', text: 'Sierra Socks begins donating a pair for every pair bought.' },
+      'Legwear and wholesale',
+      'Manufacturing',
+      'Our own brands',
+      'Retail',
+      'E-commerce and marketplaces',
+      'U.S. fulfillment',
+    ],
+    quote:
+      "We didn't learn the market from the outside. We learned it by doing the work, one product and one order at a time.",
+  },
+
+  makingSelling: {
+    headline: 'We know the product from both ends.',
+    text: 'That hands-on experience is what we bring to every partnership.',
+    items: [
       {
-        year: 'Today',
-        text: 'Two brands of our own, sold in national retailers, marketplaces, and online.',
+        title: 'Making',
+        text: "We have long-standing relationships with international manufacturers, supporting product sourcing, development, wholesale, and private-label programs. We know the production side because we've lived it.",
+      },
+      {
+        title: 'Selling',
+        text: 'We run Sierra Socks and Wear Sierra ourselves, operate U.S. warehousing and fulfillment, and sell across major retail, e-commerce, and marketplace channels.',
       },
     ],
   },
@@ -59,6 +78,22 @@ export const aboutContent = {
       {
         title: 'Dependable service',
         text: 'Good products, fair value, and people who answer when you call.',
+      },
+    ],
+  },
+
+  workWithUs: {
+    headline: 'Find the right place to start',
+    cards: [
+      {
+        title: 'Entering the U.S. market',
+        text: 'Strategy, retail and marketplace access, and U.S.-based operations for established international companies.',
+        cta: { label: 'U.S. market entry', href: '/u-s-market-entry/' },
+      },
+      {
+        title: 'Sourcing and supply',
+        text: 'Product sourcing, private-label development, and fulfillment support for U.S. retailers, marketplaces, and wholesalers.',
+        cta: { label: 'Retailers and partners', href: '/u-s-retailers-partners/' },
       },
     ],
   },
