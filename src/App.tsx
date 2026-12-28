@@ -6,6 +6,8 @@ import { CapabilitiesPage } from '@/pages/CapabilitiesPage'
 import { ContactPage } from '@/pages/ContactPage'
 import { HomePage } from '@/pages/HomePage'
 import { MarketEntryPage } from '@/pages/MarketEntryPage'
+import { MarketplacesPage } from '@/pages/MarketplacesPage'
+import { OperationsPage } from '@/pages/OperationsPage'
 import { RetailersPartnersPage } from '@/pages/RetailersPartnersPage'
 import { SierraSocksPage } from '@/pages/SierraSocksPage'
 import { WearSierraPage } from '@/pages/WearSierraPage'
@@ -23,6 +25,10 @@ export function App() {
           <Route path="/u-s-retailers-partners/" element={<RetailersPartnersPage />} />
           <Route path="/capabilities" element={<CapabilitiesPage />} />
           <Route path="/capabilities/" element={<CapabilitiesPage />} />
+          <Route path="/global-operations" element={<OperationsPage />} />
+          <Route path="/global-operations/" element={<OperationsPage />} />
+          <Route path="/marketplaces" element={<MarketplacesPage />} />
+          <Route path="/marketplaces/" element={<MarketplacesPage />} />
           <Route path="/sierra-socks" element={<SierraSocksPage />} />
           <Route path="/sierra-socks/" element={<SierraSocksPage />} />
           <Route path="/wear-sierra" element={<WearSierraPage />} />

@@ -1,9 +1,6 @@
+import buildingImage from '@/assets/images/devmir-building.jpg'
 import tradeShowMeeting from '@/assets/images/trade-show-meeting.jpg'
 import tradeShowTeam from '@/assets/images/trade-show-team.jpg'
-import aerialImage from '@/assets/images/devmir-aerial.jpg'
-import buildingImage from '@/assets/images/devmir-building.jpg'
-import storeImage from '@/assets/images/sierra-socks-store.jpg'
-import textilesImage from '@/assets/images/warehouse-textiles.jpg'
 import { site } from '@/content/site'
 
 export const aboutMeta = {
@@ -17,30 +14,54 @@ export const aboutMeta = {
 
 export const aboutContent = {
   hero: {
-    headline: 'Built on relationships since 2002.',
+    eyebrow: 'About Devmir',
+    title: 'We know both sides of the business.',
+    text: 'Founded in 2002 and built on relationships, Devmir Legwear Inc. has grown from legwear and wholesale into a diversified U.S. retail, sourcing, and e-commerce company.',
+  },
+
+  foundation: {
+    eyebrow: 'Our foundation',
+    title: 'Experience earned from the factory floor.',
     paragraphs: [
-      'Devmir was founded in Pittsboro, North Carolina, in 2002. We worked with legwear and with wholesale buyers who cared about quality and consistency.',
-      'Socks led us into manufacturing. Manufacturing led to brands of our own, then to retail shelves and online orders. It all still happens within the same company.',
+      'Our roots are in textile manufacturing, international sourcing, and legwear. Over more than two decades, we have built relationships with manufacturers, retailers, and wholesale customers while learning what it takes to bring products to market.',
+      "We didn't learn the market from the outside. We learned it by doing the work, one product and one order at a time.",
     ],
-    photos: {
-      left: {
-        src: buildingImage,
-        alt: 'The Devmir building in Pittsboro, North Carolina',
-        position: 'object-[72%_50%]',
-      },
-      main: {
-        src: aerialImage,
-        alt: 'The Devmir offices and warehouse in Pittsboro, seen from above',
-      },
-      right: {
-        src: textilesImage,
-        alt: 'Folded textiles and boxed stock in the Devmir warehouse',
-        position: 'object-[22%_50%]',
-      },
+    photo: {
+      src: buildingImage,
+      alt: 'The Devmir building in Pittsboro, North Carolina',
+      position: '80% 50%',
     },
   },
 
+  perspective: {
+    eyebrow: 'Our perspective',
+    title: 'Making and selling belong together.',
+    sides: [
+      {
+        title: 'Making products',
+        text: 'We understand the details that matter before a product ever leaves a factory.',
+        ticks: [
+          'Production economics and material selection',
+          'Supplier communication and product development',
+          'Quality, labeling, and packaging requirements',
+          'International shipping coordination',
+        ],
+      },
+      {
+        title: 'Selling products',
+        text: 'We understand what happens once products reach the market.',
+        ticks: [
+          'Retail positioning and pricing',
+          'Wholesale and private-label programs',
+          'Marketplace listing and catalog requirements',
+          'Inventory, fulfillment, and customer service',
+        ],
+      },
+    ],
+  },
+
   video: {
+    eyebrow: 'Our home in Pittsboro',
     headline: 'Come on in.',
     paragraph:
       'Take a look around our offices, showroom, and warehouse, home to Wear Sierra and Sierra Socks.',
@@ -49,23 +70,8 @@ export const aboutContent = {
     label: 'Video tour of the Devmir offices, showroom, and warehouse (no sound)',
   },
 
-  story: {
-    headline: 'Founded in legwear. Built through experience.',
-    paragraph:
-      'Over the years, we grew from legwear and wholesale into manufacturing, our own brands, retail, e-commerce, and U.S. fulfillment.',
-    steps: [
-      'Legwear and wholesale',
-      'Manufacturing',
-      'Our own brands',
-      'Retail',
-      'E-commerce and marketplaces',
-      'U.S. fulfillment',
-    ],
-    quote:
-      "We didn't learn the market from the outside. We learned it by doing the work, one product and one order at a time.",
-  },
-
   tradeShows: {
+    eyebrow: 'Face to face',
     headline: 'We like to meet in person.',
     text: 'At trade shows, you can see the socks, feel the yarn, and sit down with us to talk through what you need.',
     photos: [
@@ -80,25 +86,9 @@ export const aboutContent = {
     ],
   },
 
-  makingSelling: {
-    headline: 'We know the product from both ends.',
-    text: 'That hands-on experience is what we bring to every partnership.',
-    items: [
-      {
-        title: 'Making',
-        text: "We have long-standing relationships with international manufacturers, supporting product sourcing, development, wholesale, and private-label programs. We know the production side because we've lived it.",
-      },
-      {
-        title: 'Selling',
-        text: 'We run Sierra Socks and Wear Sierra ourselves, operate U.S. warehousing and fulfillment, and sell across major retail, e-commerce, and marketplace channels.',
-      },
-    ],
-  },
-
   values: {
-    headline: 'What matters to us',
-    image: storeImage,
-    imageAlt: 'A Sierra Socks display inside a retail store',
+    eyebrow: 'What matters to us',
+    headline: 'Good work, and people who answer when you call.',
     items: [
       {
         title: 'Long relationships',
@@ -115,19 +105,5 @@ export const aboutContent = {
     ],
   },
 
-  workWithUs: {
-    headline: 'Find the right place to start',
-    cards: [
-      {
-        title: 'Entering the U.S. market',
-        text: 'Strategy, retail and marketplace access, and U.S.-based operations for established international companies.',
-        cta: { label: 'U.S. market entry', href: '/u-s-market-entry/' },
-      },
-      {
-        title: 'Sourcing and supply',
-        text: 'Product sourcing, private-label development, and fulfillment support for U.S. retailers, marketplaces, and wholesalers.',
-        cta: { label: 'Retailers and partners', href: '/u-s-retailers-partners/' },
-      },
-    ],
-  },
+  brands: { eyebrow: 'Our businesses', title: 'Two brands, one foundation.' },
 } as const

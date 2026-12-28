@@ -21,29 +21,38 @@ export const site = {
   },
 
   nav: [
-    { label: 'Capabilities', href: '/capabilities/' },
-    { label: 'U.S. Market Entry', href: '/u-s-market-entry/' },
-    { label: 'Retailers & Partners', href: '/u-s-retailers-partners/' },
-    { label: 'Sierra Socks', href: '/sierra-socks/' },
-    { label: 'Wear Sierra', href: '/wear-sierra/' },
     { label: 'About', href: '/about/' },
+    { label: 'Capabilities', href: '/capabilities/' },
+    { label: 'Global Operations', href: '/global-operations/' },
+    { label: 'U.S. Market Entry', href: '/u-s-market-entry/' },
+    { label: 'Marketplaces', href: '/marketplaces/' },
   ],
 
+  brandNav: [
+    { label: 'Sierra Socks', href: '/sierra-socks/' },
+    { label: 'Wear Sierra', href: '/wear-sierra/' },
+  ],
+
+  contactLink: { label: 'Partner With Us', href: '/contact/' },
+
   footer: {
-    nav: [
-      { label: 'Capabilities', href: '/capabilities/' },
-      { label: 'U.S. Market Entry', href: '/u-s-market-entry/' },
-      { label: 'Retailers & Partners', href: '/u-s-retailers-partners/' },
-      { label: 'Sierra Socks', href: '/sierra-socks/' },
-      { label: 'Wear Sierra', href: '/wear-sierra/' },
-      { label: 'About', href: '/about/' },
-      { label: 'Contact', href: '/contact/' },
+    text: 'Connecting global textile manufacturing with the U.S. retail and e-commerce market since 2002.',
+    explore: [
+      { label: 'About us', href: '/about/' },
+      { label: 'Our capabilities', href: '/capabilities/' },
+      { label: 'Global operations', href: '/global-operations/' },
+      { label: 'U.S. market entry', href: '/u-s-market-entry/' },
+      { label: 'Retailers and partners', href: '/u-s-retailers-partners/' },
+      { label: 'Marketplaces', href: '/marketplaces/' },
     ],
     brands: [
-      { label: 'SierraSocks.com', href: 'https://www.sierrasocks.com/' },
-      { label: 'WearSierra.com', href: 'https://www.wearsierra.com/' },
+      { label: 'Sierra Socks', href: '/sierra-socks/' },
+      { label: 'Wear Sierra', href: '/wear-sierra/' },
+      { label: 'Shop Sierra Socks', href: 'https://www.sierrasocks.com/' },
+      { label: 'Shop Wear Sierra', href: 'https://www.wearsierra.com/' },
     ],
-    copyright: '© 2026 Devmir Legwear Inc. All Rights Reserved.',
+    imageNote:
+      'The knitting mill and fabric sample pictures are illustrations and do not show Devmir facilities.',
   },
 } as const
 

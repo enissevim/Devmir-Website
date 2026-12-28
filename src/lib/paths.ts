@@ -4,7 +4,7 @@
 export function normalizeInternalPath(path: string): string {
   if (path === '/' || path === '') return '/'
   if (path.startsWith('/#')) return path
-  const hashIndex = path.indexOf('#')
+  const hashIndex = path.search(/[?#]/)
   if (hashIndex > 0) {
     return `${normalizeInternalPath(path.slice(0, hashIndex))}${path.slice(hashIndex)}`
   }

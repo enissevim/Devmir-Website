@@ -1,67 +1,47 @@
 import { PageMeta } from '@/components/seo/PageMeta'
-import { Button } from '@/components/ui/Button'
-import { Channels } from '@/components/ui/Channels'
-import { ContactBand } from '@/components/ui/ContactBand'
-import { Container } from '@/components/ui/Container'
-import { IntroActions } from '@/components/ui/IntroActions'
-import { PageIntro } from '@/components/ui/PageIntro'
-import { PhotoTrio } from '@/components/ui/PhotoTrio'
-import { Section } from '@/components/ui/Section'
-import { SplitList } from '@/components/ui/SplitList'
-import { StepList } from '@/components/ui/StepList'
+import { Channels, Cta, Details, Heading, PageHero, Section, Split } from '@/components/ui/Blocks'
+import { Btn } from '@/components/ui/Btn'
 import { wearSierraContent, wearSierraMeta } from '@/content/wear-sierra'
 
 export function WearSierraPage() {
-  const { hero, process, brands, cta } = wearSierraContent
+  const { hero, retail, network, brands, support, cta } = wearSierraContent
 
   return (
     <>
       <PageMeta {...wearSierraMeta} />
+      <PageHero {...hero} />
 
-      <PageIntro
-        id="wear-sierra-heading"
-        headline={hero.headline}
-        media={<PhotoTrio {...hero.photos} />}
-      >
-        <p>{hero.paragraph}</p>
-        <IntroActions primary={hero.primaryCta} secondary={hero.secondaryCta} />
-      </PageIntro>
-
-      <Section ariaLabelledby="process-heading">
-        <Container>
-          <SplitList id="process-heading" title={process.headline} text={process.text}>
-            <StepList steps={process.steps} />
-          </SplitList>
-        </Container>
+      <Section>
+        <Split {...retail}>
+          <div className="actions">
+            <Btn href="https://www.wearsierra.com/">Visit WearSierra.com</Btn>
+            <Btn href="/contact/?topic=brand-partnership" variant="outline">
+              Become a Brand Partner
+            </Btn>
+          </div>
+        </Split>
       </Section>
 
-      <Channels variant="surface" />
-
-      <Section ariaLabelledby="brands-heading">
-        <Container>
-          <SplitList
-            id="brands-heading"
-            title={brands.headline}
-            text={brands.text}
-            action={
-              <Button as="a" href={brands.cta.href}>
-                {brands.cta.label}
-              </Button>
-            }
-          >
-            <ul className="grid grid-cols-2 gap-x-8 font-display text-lg sm:grid-cols-3 lg:gap-x-10 font-semibold text-navy">
-              {brands.items.map((item) => (
-                <li key={item} className="border-t border-border py-4">
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 text-base text-muted">{brands.note}</p>
-          </SplitList>
-        </Container>
+      <Section cream>
+        <Heading {...network} />
+        <Channels />
       </Section>
 
-      <ContactBand headline={cta.headline} line={cta.line} />
+      <Section>
+        <Heading eyebrow={brands.eyebrow} title={brands.title} text={brands.text} />
+        <ul className="namelist">
+          {brands.names.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section cream>
+        <Heading eyebrow={support.eyebrow} title={support.title} />
+        <Details items={support.items} />
+      </Section>
+
+      <Cta {...cta} />
     </>
   )
 }

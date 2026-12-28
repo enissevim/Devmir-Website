@@ -1,6 +1,4 @@
-import wallImage from '@/assets/images/sierra-socks-wall.jpg'
 import storeImage from '@/assets/images/sierra-socks-store.jpg'
-import tableclothImage from '@/assets/images/wear-sierra-tablecloth.jpg'
 import { site } from '@/content/site'
 
 export const retailersMeta = {
@@ -14,26 +12,14 @@ export const retailersMeta = {
 
 export const retailersContent = {
   hero: {
+    eyebrow: 'Retailers and partners',
     headline: 'Reliable supply, backed by 20\u00a0years in U.S. retail.',
     paragraph:
       'We work with U.S. retailers, e-commerce marketplaces, wholesalers, and private-label customers, combining international sourcing relationships with hands-on U.S. retail and marketplace experience.',
-    primaryCta: { label: "Let's talk", href: '/contact/' },
-    secondaryCta: { label: 'What we offer', href: '#what-we-offer' },
-    photos: {
-      left: {
-        src: wallImage,
-        alt: 'A wall of Sierra Socks in dozens of colors and patterns',
-        position: 'object-[74%_50%]',
-      },
-      main: {
-        src: tableclothImage,
-        alt: 'A lemon print tablecloth on a dining table',
-      },
-      right: {
-        src: storeImage,
-        alt: 'A Sierra Socks display inside a retail store',
-        position: 'object-top',
-      },
+    photo: {
+      src: storeImage,
+      alt: 'A Sierra Socks display inside a retail store',
+      position: '50% 30%',
     },
   },
 

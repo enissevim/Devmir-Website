@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { site } from '@/content/site'
-import { Button } from '@/components/ui/Button'
+import { Btn } from '@/components/ui/Btn'
 import { normalizeInternalPath, pathsMatch } from '@/lib/paths'
 import { SiteLogo } from './SiteLogo'
 
@@ -56,7 +56,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
   return (
     <div
       id="mobile-menu"
-      className="mobile-menu fixed inset-0 z-[60] xl:hidden"
+      className="mobile-menu fixed inset-0 z-[60] lg:hidden"
       data-open={open}
       inert={!open}
       role="dialog"
@@ -88,7 +88,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
         </div>
 
         <nav className="flex flex-1 flex-col gap-1 px-6 py-8" aria-label="Mobile navigation">
-          {site.nav.map((item) => {
+          {[...site.nav, ...site.brandNav].map((item) => {
             const active = pathsMatch(item.href, pathname)
 
             return (
@@ -96,8 +96,8 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
                 key={item.href}
                 to={normalizeInternalPath(item.href)}
                 onClick={onClose}
-                className={`rounded-sm px-2 py-4 font-display text-2xl font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  active ? 'text-accent' : 'text-navy hover:text-accent'
+                className={`border-b border-border px-1 py-3.5 font-display text-2xl transition-colors ${
+                  active ? 'text-gold-dark' : 'text-accent'
                 }`}
                 aria-current={active ? 'page' : undefined}
               >
@@ -108,9 +108,9 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
         </nav>
 
         <div className="border-t border-border px-6 py-6" onClick={onClose}>
-          <Button as="a" href="/contact/" variant="primary" className="w-full">
-            Contact
-          </Button>
+          <Btn href={site.contactLink.href} className="w-full">
+            {site.contactLink.label}
+          </Btn>
         </div>
       </div>
     </div>

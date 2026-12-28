@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
+import { useSearchParams } from 'react-router-dom'
 import { PageMeta } from '@/components/seo/PageMeta'
-import { Button } from '@/components/ui/Button'
-import { Container } from '@/components/ui/Container'
-import { PageIntro } from '@/components/ui/PageIntro'
-import { Section } from '@/components/ui/Section'
+import { PageHero, Section } from '@/components/ui/Blocks'
+import { SmartLink } from '@/components/ui/Btn'
 import { submitNetlifyForm } from '@/lib/netlifyForm'
 import { site } from '@/content/site'
 import { contactContent, contactMeta } from '@/content/contact'
@@ -32,7 +31,7 @@ function findFieldErrors(form: HTMLFormElement): Record<string, string> {
 function FieldError({ name, errors }: { name: string; errors: Record<string, string> }) {
   if (!errors[name]) return null
   return (
-    <p id={`${name}-error`} className="mt-2 text-base text-danger">
+    <p id={`${name}-error`} className="mt-2 text-base !text-danger">
       {errors[name]}
     </p>
   )
@@ -47,6 +46,11 @@ export function ContactPage() {
   const successRef = useRef<HTMLDivElement>(null)
   const { contact } = site
   const content = contactContent
+  const [searchParams] = useSearchParams()
+  const topic = searchParams.get('topic')
+  const startingTopic = content.form.fields.helpOptions.some((option) => option.value === topic)
+    ? (topic ?? '')
+    : ''
 
   const localBusinessSchema = {
     '@context': 'https://schema.org',
@@ -122,53 +126,56 @@ export function ContactPage() {
         <script type="application/ld+json">{JSON.stringify(localBusinessSchema)}</script>
       </Helmet>
 
-      <PageIntro id="contact-heading" headline={content.hero.headline}>
-        <p>{content.hero.paragraph}</p>
-      </PageIntro>
+      <PageHero {...content.hero} />
 
-      <Section variant="white">
-        <Container>
-          <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <h2 className="font-display text-2xl font-semibold text-navy">Reach us directly</h2>
-              <address className="mt-5 space-y-4 not-italic">
-                <p className="text-base leading-relaxed text-muted">
-                  <span className="font-semibold text-navy">{contact.company}</span>
-                  <br />
+      <Section>
+          <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-[70px]">
+            <div>
+              <p className="eyebrow">{content.intro.eyebrow}</p>
+              <h2 className="!text-[2.6rem]">{content.intro.title}</h2>
+              <p className="subhead">{content.intro.text}</p>
+              <address className="cream mt-7 p-7 not-italic">
+                <h3>{contact.company}</h3>
+                <p className="mt-2">
                   {contact.address.street}
                   <br />
                   {contact.address.city}, {contact.address.state} {contact.address.zip}
                   <br />
                   {contact.address.country}
                 </p>
-                <p>
-                  <a
-                    href={contact.phoneHref}
-                    className="text-base font-medium text-charcoal transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 inline-block py-1.5"
-                  >
+                <p className="mt-3">
+                  <a href={contact.phoneHref} className="inline-block py-1 text-accent underline">
                     {contact.phone}
                   </a>
                 </p>
                 <p>
-                  <a
-                    href={contact.emailHref}
-                    className="text-base font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 inline-block py-1.5"
-                  >
+                  <a href={contact.emailHref} className="inline-block py-1 text-accent underline">
                     {contact.email}
                   </a>
                 </p>
               </address>
+              <p className="mt-5">
+                Shopping for yourself? Visit{' '}
+                <SmartLink href="https://www.sierrasocks.com/" className="textlink">
+                  Sierra Socks
+                </SmartLink>{' '}
+                or{' '}
+                <SmartLink href="https://www.wearsierra.com/" className="textlink">
+                  Wear Sierra
+                </SmartLink>
+                .
+              </p>
             </div>
 
-            <div className="lg:col-span-7">
+            <div>
               {submitted ? (
                 <div
-                  className="rounded-2xl bg-surface p-6 sm:p-10"
+                  className="cream p-6 sm:p-10"
                   ref={successRef}
                   tabIndex={-1}
                   role="status"
                 >
-                  <p className="font-display text-xl font-semibold text-navy">Message sent</p>
+                  <p className="font-display text-3xl !text-accent">Message sent</p>
                   <p className="mt-3 text-base leading-relaxed text-muted">
                     {content.form.successMessage}
                   </p>
@@ -182,8 +189,9 @@ export function ContactPage() {
                   data-netlify-honeypot="bot-field"
                   onSubmit={handleSubmit}
                   noValidate
-                  className="space-y-6 rounded-2xl bg-surface p-6 sm:p-10"
+                  className="form space-y-6"
                 >
+                  <h3>Business inquiry</h3>
                   <input type="hidden" name="form-name" value={content.form.name} />
                   <p className="hidden" aria-hidden="true">
                     <label>
@@ -193,7 +201,7 @@ export function ContactPage() {
 
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="name" className="mb-2 block text-base font-medium text-charcoal">
+                      <label htmlFor="name">
                         Name
                       </label>
                       <input
@@ -205,12 +213,11 @@ export function ContactPage() {
                         type="text"
                         required
                         autoComplete="name"
-                        className="w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger"
                       />
                       <FieldError name="name" errors={fieldErrors} />
                     </div>
                     <div>
-                      <label htmlFor="company" className="mb-2 block text-base font-medium text-charcoal">
+                      <label htmlFor="company">
                         Company <span className="font-normal text-muted">(optional)</span>
                       </label>
                       <input
@@ -218,14 +225,13 @@ export function ContactPage() {
                         name="company"
                         type="text"
                         autoComplete="organization"
-                        className="w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger"
                       />
                     </div>
                   </div>
 
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="email" className="mb-2 block text-base font-medium text-charcoal">
+                      <label htmlFor="email">
                         Email
                       </label>
                       <input
@@ -237,12 +243,11 @@ export function ContactPage() {
                         type="email"
                         required
                         autoComplete="email"
-                        className="w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger"
                       />
                       <FieldError name="email" errors={fieldErrors} />
                     </div>
                     <div>
-                      <label htmlFor="phone" className="mb-2 block text-base font-medium text-charcoal">
+                      <label htmlFor="phone">
                         Phone <span className="font-normal text-muted">(optional)</span>
                       </label>
                       <input
@@ -250,13 +255,12 @@ export function ContactPage() {
                         name="phone"
                         type="tel"
                         autoComplete="tel"
-                        className="w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="help" className="mb-2 block text-base font-medium text-charcoal">
+                    <label htmlFor="help">
                       {content.form.helpLabel}
                     </label>
                     <select
@@ -266,8 +270,9 @@ export function ContactPage() {
                       onChange={() => clearFieldError('help')}
                       name="help"
                       required
-                      className="field-select w-full rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger"
-                      defaultValue=""
+                      className="field-select"
+                      key={startingTopic}
+                      defaultValue={startingTopic}
                     >
                       <option value="" disabled>
                         Select one
@@ -282,7 +287,7 @@ export function ContactPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="mb-2 block text-base font-medium text-charcoal">
+                    <label htmlFor="message">
                       {content.form.businessLabel}
                     </label>
                     <textarea
@@ -293,17 +298,17 @@ export function ContactPage() {
                       name="message"
                       rows={5}
                       required
-                      className="w-full resize-y rounded-md border border-field bg-white px-4 py-3 text-base text-charcoal focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger"
+                      className="resize-y"
                     />
                     <FieldError name="message" errors={fieldErrors} />
                   </div>
 
-                  <Button type="submit" variant="primary" disabled={submitting} className="min-w-40">
+                  <button type="submit" disabled={submitting} className="btn pressable min-w-40">
                     {submitting ? 'Sending...' : content.form.submitLabel}
-                  </Button>
+                  </button>
 
                   {error && (
-                    <p className="text-base font-medium text-danger" role="alert">
+                    <p className="text-base font-bold !text-danger" role="alert">
                       {error}
                     </p>
                   )}
@@ -311,7 +316,6 @@ export function ContactPage() {
               )}
             </div>
           </div>
-        </Container>
       </Section>
     </>
   )

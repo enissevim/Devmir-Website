@@ -1,13 +1,5 @@
 import { PageMeta } from '@/components/seo/PageMeta'
-import { ContactBand } from '@/components/ui/ContactBand'
-import { Container } from '@/components/ui/Container'
-import { IntroActions } from '@/components/ui/IntroActions'
-import { PageIntro } from '@/components/ui/PageIntro'
-import { PhotoTrio } from '@/components/ui/PhotoTrio'
-import { PlainList } from '@/components/ui/PlainList'
-import { RetailerStrip } from '@/components/ui/RetailerStrip'
-import { Section } from '@/components/ui/Section'
-import { SectionHeader } from '@/components/ui/SectionHeader'
+import { Channels, Cta, Details, Heading, PageHero, Section, Split } from '@/components/ui/Blocks'
 import { retailersContent, retailersMeta } from '@/content/retailers-partners'
 
 export function RetailersPartnersPage() {
@@ -16,51 +8,35 @@ export function RetailersPartnersPage() {
   return (
     <>
       <PageMeta {...retailersMeta} />
+      <PageHero eyebrow={hero.eyebrow} title={hero.headline} text={hero.paragraph} />
 
-      <PageIntro
-        id="retailers-heading"
-        headline={hero.headline}
-        media={<PhotoTrio {...hero.photos} />}
-      >
-        <p>{hero.paragraph}</p>
-        <IntroActions primary={hero.primaryCta} secondary={hero.secondaryCta} />
-      </PageIntro>
-
-      <Section id="what-we-offer" ariaLabelledby="what-we-offer-heading">
-        <Container>
-          <div className="max-w-[44rem]">
-            <SectionHeader id="what-we-offer-heading" title={whatWeOffer.headline} />
-            <p className="mt-5 type-body text-muted">{whatWeOffer.intro}</p>
-          </div>
-          <div className="mt-12">
-            <PlainList items={whatWeOffer.items} />
-          </div>
-        </Container>
+      <Section>
+        <Heading eyebrow="What we offer" title={whatWeOffer.headline} text={whatWeOffer.intro} />
+        <Details items={whatWeOffer.items} three />
       </Section>
 
-      <Section variant="surface" ariaLabelledby="why-devmir-heading">
-        <Container>
-          <div className="max-w-[44rem]">
-            <SectionHeader id="why-devmir-heading" title={whyDevmir.headline} />
-            <p className="mt-5 type-body text-muted">{whyDevmir.lead}</p>
-          </div>
-          <div className="mt-12">
-            <PlainList items={whyDevmir.items} />
-          </div>
-        </Container>
+      <Section cream>
+        <Split
+          eyebrow="Why Devmir"
+          title={whyDevmir.headline}
+          paragraphs={[whyDevmir.lead]}
+          photo={hero.photo}
+        />
+        <div className="mt-14">
+          <Details items={whyDevmir.items} three />
+        </div>
       </Section>
 
-      <Section className="pb-8 lg:pb-12" ariaLabelledby="active-heading">
-        <Container>
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
-            <SectionHeader id="active-heading" title={activeInMarket.headline} />
-            <p className="type-body text-muted">{activeInMarket.paragraph}</p>
-          </div>
-        </Container>
+      <Section>
+        <Heading
+          eyebrow="Where we sell"
+          title={activeInMarket.headline}
+          text={activeInMarket.paragraph}
+        />
+        <Channels />
       </Section>
-      <RetailerStrip caption />
 
-      <ContactBand headline={cta.headline} line={cta.line} />
+      <Cta title={cta.headline} text={cta.line} href="/contact/?topic=retail-wholesale" />
     </>
   )
 }

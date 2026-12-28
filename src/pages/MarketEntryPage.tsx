@@ -1,15 +1,5 @@
 import { PageMeta } from '@/components/seo/PageMeta'
-import { ContactBand } from '@/components/ui/ContactBand'
-import { Container } from '@/components/ui/Container'
-import { IntroActions } from '@/components/ui/IntroActions'
-import { PageIntro } from '@/components/ui/PageIntro'
-import { PhotoTrio } from '@/components/ui/PhotoTrio'
-import { PlainList } from '@/components/ui/PlainList'
-import { RetailerStrip } from '@/components/ui/RetailerStrip'
-import { Section } from '@/components/ui/Section'
-import { SectionHeader } from '@/components/ui/SectionHeader'
-import { SplitList } from '@/components/ui/SplitList'
-import { StepList } from '@/components/ui/StepList'
+import { Cta, Details, Heading, PageHero, Section, Split, Steps } from '@/components/ui/Blocks'
 import { marketEntryContent, marketEntryMeta } from '@/content/market-entry'
 
 export function MarketEntryPage() {
@@ -18,50 +8,32 @@ export function MarketEntryPage() {
   return (
     <>
       <PageMeta {...marketEntryMeta} />
+      <PageHero eyebrow={hero.eyebrow} title={hero.headline} text={hero.paragraph} />
 
-      <PageIntro
-        id="market-entry-heading"
-        headline={hero.headline}
-        media={<PhotoTrio {...hero.photos} />}
-      >
-        <p>{hero.paragraph}</p>
-        <IntroActions primary={hero.primaryCta} secondary={hero.secondaryCta} />
-      </PageIntro>
-
-      <Section id="how-we-help" ariaLabelledby="how-we-help-heading">
-        <Container>
-          <SplitList id="how-we-help-heading" title={howWeHelp.headline} text={howWeHelp.intro}>
-            <StepList steps={howWeHelp.steps} />
-          </SplitList>
-        </Container>
+      <Section>
+        <Heading eyebrow="How we help" title={howWeHelp.headline} text={howWeHelp.intro} />
+        <Steps items={howWeHelp.steps} four />
       </Section>
 
-      <Section variant="surface" ariaLabelledby="who-its-for-heading">
-        <Container>
-          <div className="max-w-[44rem]">
-            <SectionHeader id="who-its-for-heading" title={whoItsFor.headline} />
-            <p className="mt-5 type-body text-muted">{whoItsFor.intro}</p>
-          </div>
-          <div className="mt-12">
-            <PlainList items={whoItsFor.items} />
-          </div>
-        </Container>
+      <Section cream>
+        <Heading eyebrow="Who it's for" title={whoItsFor.headline} text={whoItsFor.intro} />
+        <Details items={whoItsFor.items} three />
       </Section>
 
-      <Section className="pb-8 lg:pb-12" ariaLabelledby="why-devmir-heading">
-        <Container>
-          <div className="max-w-[44rem]">
-            <SectionHeader id="why-devmir-heading" title={whyDevmir.headline} />
-            <p className="mt-5 type-body text-muted">{whyDevmir.lead}</p>
-          </div>
-          <div className="mt-12">
-            <PlainList items={whyDevmir.items} />
-          </div>
-        </Container>
+      <Section>
+        <Split
+          eyebrow="Why Devmir"
+          title={whyDevmir.headline}
+          paragraphs={[whyDevmir.lead]}
+          photo={hero.photo}
+          photoFirst
+        />
+        <div className="mt-14">
+          <Details items={whyDevmir.items} three />
+        </div>
       </Section>
-      <RetailerStrip caption />
 
-      <ContactBand headline={cta.headline} line={cta.line} />
+      <Cta title={cta.headline} text={cta.line} href="/contact/?topic=market-entry" />
     </>
   )
 }

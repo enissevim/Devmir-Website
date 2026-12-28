@@ -11,9 +11,15 @@ export const contactMeta = {
 
 export const contactContent = {
   hero: {
-    headline: "Let's start a conversation.",
-    paragraph:
-      "Have a product you'd like to bring to the U.S.? Looking for a manufacturing or sourcing partner? Interested in retail, wholesale, or e-commerce? Tell us a little about what you're working on.",
+    eyebrow: 'Contact and partnerships',
+    title: "Let's build something together.",
+    text: 'Whether you are entering the U.S. market, sourcing products, or looking for a wholesale or retail partner, we would like to hear from you.',
+  },
+
+  intro: {
+    eyebrow: "Let's connect",
+    title: "Tell us what you're building.",
+    text: 'We welcome inquiries from manufacturers, brands, retailers, wholesalers, and customers.',
   },
 
   form: {
@@ -27,6 +33,7 @@ export const contactContent = {
         { value: 'private-label', label: 'Private Label' },
         { value: 'ecommerce', label: 'E-Commerce' },
         { value: 'fulfillment', label: 'Fulfillment' },
+        { value: 'brand-partnership', label: 'Brand Partnership' },
         { value: 'other', label: 'Other' },
       ],
     },

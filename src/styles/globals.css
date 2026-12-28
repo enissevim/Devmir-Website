@@ -1,33 +1,33 @@
 @import "tailwindcss";
+@import "./blocks.css" layer(components);
 
 @theme {
-  --font-display: 'Manrope', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: Arial, Helvetica, sans-serif;
 
   --color-white: #ffffff;
-  --color-green: #7a806a;
-  --color-green-hover: #656b57;
-  --color-green-light: #b8c4a8;
-  --color-green-muted: #eef5ec;
-  --color-surface: #f4f7f4;
-  --color-ivory: #eef5ec;
-  --color-off-white: #eef5ec;
-  --color-navy: #0e1a14;
-  --color-charcoal: #1b231c;
-  --color-muted: #5a655c;
-  --color-border: #dce3dc;
+  --color-cream: #f4f1e9;
+  --color-ink: #202725;
+  --color-navy: #202725;
+  --color-charcoal: #202725;
+  --color-muted: #5f6861;
+  --color-border: #dfdfd5;
   --color-danger: #a12a1c;
   --color-field: #7f8b81;
-  --color-accent: #00441b;
-  --color-deep: #00351a;
-  --color-on-deep: #d3e2d7;
-  --color-accent-hover: #003616;
+  --color-accent: #18342e;
+  --color-accent-hover: #294b3e;
+  --color-deep: #112720;
+  --color-footer: #0c1e19;
+  --color-on-deep: #e1e6df;
+  --color-gold: #bd9d64;
+  --color-gold-light: #d8be8b;
+  --color-gold-dark: #7b6744;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 3.25rem;
+    scroll-padding-top: 6rem;
     overflow-x: hidden;
   }
 
@@ -56,7 +56,7 @@
   }
 
   h1, h2, h3, h4 {
-    @apply font-display text-navy;
+    @apply text-ink;
   }
 
   input, textarea {
@@ -64,7 +64,7 @@
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-green-light) 45%, white);
+    background-color: color-mix(in srgb, var(--color-gold) 45%, white);
   }
 }
 
@@ -83,18 +83,6 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border-width: 0;
-  }
-
-  .type-body {
-    font-size: 1.125rem;
-    line-height: 1.6;
-  }
-
-  .type-label {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
 
   /* Instant press feedback for buttons */
@@ -137,17 +125,6 @@
   .mobile-menu[data-open='true'] .mobile-menu-panel {
     transform: none;
     transition-duration: 280ms;
-  }
-
-  /* Brand photos: a slight zoom for mouse users */
-  .brand-photo img {
-    transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .brand-photo:hover img {
-      transform: scale(1.02);
-    }
   }
 
   .field-select {

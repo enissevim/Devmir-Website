@@ -1,48 +1,76 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { site } from '@/content/site'
-import { Button } from '@/components/ui/Button'
-import { Container } from '@/components/ui/Container'
-import { pathsMatch, normalizeInternalPath } from '@/lib/paths'
-import { useScrolled } from '@/hooks/usePrefersReducedMotion'
+import { Btn } from '@/components/ui/Btn'
+import { pathsMatch } from '@/lib/paths'
 import { MobileMenu } from './MobileMenu'
 import { SiteLogo } from './SiteLogo'
 
-function NavLink({
-  href,
-  label,
-  active,
-}: {
-  href: string
-  label: string
-  active: boolean
-}) {
-  const baseClass =
-    'relative py-2 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2'
+const navLinkClass = (active: boolean) =>
+  `border-b-2 py-1.5 transition-colors ${
+    active ? 'border-gold text-gold-dark' : 'border-transparent hover:text-gold-dark'
+  }`
 
-  const content = (
-    <>
-      {label}
-      {active && (
-        <span className="absolute -bottom-1 left-0 h-px w-full bg-accent" aria-hidden="true" />
-      )}
-    </>
-  )
+function BrandMenu({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLLIElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const active = site.brandNav.some((item) => pathsMatch(item.href, pathname))
 
   return (
-    <Link
-      to={normalizeInternalPath(href)}
-      className={`${baseClass} ${active ? 'text-accent' : 'text-charcoal hover:text-accent'}`}
-      aria-current={active ? 'page' : undefined}
+    <li
+      ref={rootRef}
+      className="relative"
+      onPointerEnter={(event) => event.pointerType === 'mouse' && setOpen(true)}
+      onPointerLeave={(event) => event.pointerType === 'mouse' && setOpen(false)}
+      onBlur={(event) => {
+        if (!rootRef.current?.contains(event.relatedTarget)) setOpen(false)
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && open) {
+          setOpen(false)
+          buttonRef.current?.focus()
+        }
+      }}
     >
-      {content}
-    </Link>
+      <button
+        ref={buttonRef}
+        type="button"
+        className={`${navLinkClass(active)} inline-flex cursor-pointer items-center gap-1.5 font-bold`}
+        aria-expanded={open}
+        aria-controls="brand-menu"
+        onClick={(event) => {
+          // A mouse has already opened it by pointing at it.
+          if (event.detail === 0 || !open) setOpen((current) => !current)
+        }}
+      >
+        Our Brands
+        <svg width="10" height="7" viewBox="0 0 10 7" fill="none" aria-hidden="true">
+          <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.6" />
+        </svg>
+      </button>
+      <div id="brand-menu" hidden={!open} className="absolute -left-5 top-full pt-3">
+        <ul className="min-w-48 border border-border bg-white px-5 py-3 shadow-[0_14px_30px_#12251a22]">
+          {site.brandNav.map((item) => (
+            <li key={item.href}>
+              <Link
+                to={item.href}
+                className="block py-2 hover:text-gold-dark"
+                aria-current={pathsMatch(item.href, pathname) ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
   )
 }
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const scrolled = useScrolled()
   const location = useLocation()
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const pathname = location.pathname
@@ -69,36 +97,49 @@ export function Header() {
       </a>
 
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
-          scrolled
-            ? 'border-b border-border bg-white/90 shadow-[0_1px_0_rgba(11,20,36,0.04)] backdrop-blur-md'
-            : 'border-b border-transparent bg-white'
-        }`}
+        className="fixed inset-x-0 top-0 z-50 border-b border-[#e9e7e1] bg-white"
       >
-        <Container as="div" className="flex h-[84px] items-center justify-between gap-4 xl:gap-8">
+        <div className="wrap flex h-[84px] items-center justify-between gap-4 xl:gap-8">
           <SiteLogo />
 
-          <nav className="hidden items-center gap-7 xl:flex" aria-label="Main navigation">
-            {site.nav.map((item) => (
-              <NavLink
-                key={item.href}
-                href={item.href}
-                label={item.label}
-                active={pathsMatch(item.href, pathname)}
-              />
-            ))}
+          <nav className="hidden lg:block" aria-label="Main navigation">
+            <ul className="flex items-center gap-4 whitespace-nowrap text-[0.86rem] font-bold xl:gap-7 xl:text-[0.9rem]">
+              <li className="hidden xl:block">
+                <Link
+                  to="/"
+                  className={navLinkClass(pathname === '/')}
+                  aria-current={pathname === '/' ? 'page' : undefined}
+                >
+                  Home
+                </Link>
+              </li>
+              {site.nav.map((item) => {
+                const active = pathsMatch(item.href, pathname)
+                return (
+                  <li key={item.href}>
+                    <Link
+                      to={item.href}
+                      className={navLinkClass(active)}
+                      aria-current={active ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                )
+              })}
+              <BrandMenu pathname={pathname} />
+              <li>
+                <Btn href={site.contactLink.href} className="!min-h-[42px] !px-4 !py-2.5 !text-[0.9rem]">
+                  {site.contactLink.label}
+                </Btn>
+              </li>
+            </ul>
           </nav>
-
-          <div className="hidden xl:block">
-            <Button as="a" href="/contact/" variant="primary" className="px-5 py-2.5">
-              Contact
-            </Button>
-          </div>
 
           <button
             ref={menuButtonRef}
             type="button"
-            className="flex h-11 w-11 items-center justify-center text-navy xl:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            className="flex h-11 w-11 items-center justify-center text-navy lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -122,7 +163,7 @@ export function Header() {
               />
             </span>
           </button>
-        </Container>
+        </div>
       </header>
 
       <MobileMenu
