@@ -102,13 +102,13 @@ export function HomePage() {
 
       <Section variant="white" className="pt-0 lg:pt-0" ariaLabelledby="retailers-heading">
         <Container>
-          <div className="grid items-center gap-10 md:grid-cols-[320px_1fr] lg:gap-20">
+          <div className="grid items-center gap-10 md:grid-cols-[2fr_3fr] lg:gap-20">
             <img
               src={retailers.image}
               alt={retailers.imageAlt}
-              width={480}
-              height={640}
-              className="aspect-[4/3] w-full rounded-2xl object-cover md:aspect-[3/4]"
+              width={510}
+              height={340}
+              className="aspect-[3/2] w-full rounded-2xl object-cover"
               loading="lazy"
               decoding="async"
             />
