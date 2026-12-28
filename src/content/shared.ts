@@ -18,13 +18,12 @@ export const contactBand = {
 
 export const channels = {
   headline: 'We sell through more than 10 channels',
-  text: 'Our products sell in our own stores and through national retailers and online marketplaces, and we keep adding new ways for shoppers to find us.',
+  text: 'Our products sell in our own stores and through national retailers and online marketplaces.',
   groups: [
     { title: 'Our own online stores', items: ['WearSierra.com', 'SierraSocks.com'] },
     {
       title: 'Retailers and marketplaces',
       items: ['Amazon', 'Walmart', 'Target', "Kohl's", 'JCPenney', 'Wayfair', 'Etsy', 'And more'],
     },
-    { title: 'What we are building toward', items: ['Google Shopping', 'AI-assisted shopping'] },
   ],
 } as const
