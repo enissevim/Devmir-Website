@@ -41,9 +41,9 @@ export function SierraSocksPage() {
             <img
               src={range.image}
               alt={range.imageAlt}
-              width={480}
-              height={640}
-              className="aspect-[4/3] w-full rounded-2xl object-cover md:aspect-[3/4]"
+              width={1280}
+              height={960}
+              className="aspect-[4/3] w-full rounded-2xl object-cover object-[79%_50%] md:aspect-[3/4]"
               loading="lazy"
               decoding="async"
             />

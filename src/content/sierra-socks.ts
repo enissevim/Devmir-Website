@@ -1,7 +1,7 @@
 import argyle from '@/assets/images/sierra-socks-argyle.jpg'
 import solids from '@/assets/images/sierra-socks-solids.jpg'
 import striped from '@/assets/images/sierra-socks-striped.jpg'
-import storeImage from '@/assets/images/sierra-socks-store.jpg'
+import wallImage from '@/assets/images/sierra-socks-wall.jpg'
 import { site } from '@/content/site'
 
 export const sierraSocksMeta = {
@@ -70,8 +70,8 @@ export const sierraSocksContent = {
       'Hiking and outdoor socks',
       'Knee-high and no-show styles',
     ],
-    image: storeImage,
-    imageAlt: 'A Sierra Socks display inside a retail store',
+    image: wallImage,
+    imageAlt: 'A wall of Sierra Socks in dozens of colors and patterns',
   },
 
   cta: {

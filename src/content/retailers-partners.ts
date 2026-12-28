@@ -1,4 +1,4 @@
-import showroomImage from '@/assets/images/showroom.jpg'
+import wallImage from '@/assets/images/sierra-socks-wall.jpg'
 import storeImage from '@/assets/images/sierra-socks-store.jpg'
 import tableclothImage from '@/assets/images/wear-sierra-tablecloth.jpg'
 import { site } from '@/content/site'
@@ -21,9 +21,9 @@ export const retailersContent = {
     secondaryCta: { label: 'What we offer', href: '#what-we-offer' },
     photos: {
       left: {
-        src: showroomImage,
-        alt: 'A wall of colorful socks in the Devmir showroom',
-        position: 'object-right',
+        src: wallImage,
+        alt: 'A wall of Sierra Socks in dozens of colors and patterns',
+        position: 'object-[74%_50%]',
       },
       main: {
         src: tableclothImage,

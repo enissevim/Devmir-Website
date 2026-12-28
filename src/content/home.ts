@@ -1,8 +1,8 @@
-import showroomImage from '@/assets/images/showroom.jpg'
+import wallImage from '@/assets/images/sierra-socks-wall.jpg'
 import warehouseImage from '@/assets/images/warehouse.jpg'
 import sierraSocksLogo from '@/assets/images/sierra-socks-logo.png'
 import wearSierraLogo from '@/assets/images/wear-sierra-logo.png'
-import storeImage from '@/assets/images/sierra-socks-store.jpg'
+import tradeShowImage from '@/assets/images/trade-show-table.jpg'
 import tableclothImage from '@/assets/images/wear-sierra-tablecloth.jpg'
 import dotsImage from '@/assets/images/sierra-socks-dots.jpg'
 import buildingImage from '@/assets/images/devmir-building.jpg'
@@ -26,9 +26,9 @@ export const homeContent = {
     secondaryCta: { label: "I'm a retailer or buyer", href: '/u-s-retailers-partners/' },
     photos: {
       left: {
-        src: showroomImage,
-        alt: 'A wall of colorful socks in the Devmir showroom',
-        position: 'object-right',
+        src: wallImage,
+        alt: 'A wall of Sierra Socks in dozens of colors and patterns',
+        position: 'object-[74%_50%]',
       },
       main: { src: warehouseImage, alt: 'Shelves of boxed products in the Devmir warehouse' },
       right: {
@@ -120,8 +120,8 @@ export const homeContent = {
       'Retail and marketplace programs',
       'U.S. warehousing and fulfillment',
     ],
-    image: storeImage,
-    imageAlt: 'A Sierra Socks display inside a retail store',
+    image: tradeShowImage,
+    imageAlt: 'People meeting around a table at our trade show booth, with socks on the walls',
     cta: { label: 'See retailers and partners', href: '/u-s-retailers-partners/' },
   },
 

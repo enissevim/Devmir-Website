@@ -12,7 +12,7 @@ import { SplitList } from '@/components/ui/SplitList'
 import { aboutContent, aboutMeta } from '@/content/about'
 
 export function AboutPage() {
-  const { hero, video, story, makingSelling, values, workWithUs } = aboutContent
+  const { hero, video, story, tradeShows, makingSelling, values, workWithUs } = aboutContent
 
   return (
     <>
@@ -72,7 +72,28 @@ export function AboutPage() {
         </Container>
       </Section>
 
-      <Section variant="white" ariaLabelledby="making-selling-heading">
+      <Section variant="white" ariaLabelledby="trade-shows-heading">
+        <Container>
+          <div className="grid items-center gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="sm:max-lg:col-span-2 lg:pr-8">
+              <SectionHeader id="trade-shows-heading" title={tradeShows.headline} />
+              <p className="mt-5 max-w-[34rem] type-body text-muted">{tradeShows.text}</p>
+            </div>
+            {tradeShows.photos.map((photo) => (
+              <img
+                key={photo.src}
+                src={photo.src}
+                alt={photo.alt}
+                className="aspect-[3/2] w-full rounded-xl object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section variant="white" className="pt-0 lg:pt-0" ariaLabelledby="making-selling-heading">
         <Container>
           <SplitList
             id="making-selling-heading"

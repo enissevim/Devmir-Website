@@ -1,3 +1,5 @@
+import tradeShowMeeting from '@/assets/images/trade-show-meeting.jpg'
+import tradeShowTeam from '@/assets/images/trade-show-team.jpg'
 import aerialImage from '@/assets/images/devmir-aerial.jpg'
 import buildingImage from '@/assets/images/devmir-building.jpg'
 import storeImage from '@/assets/images/sierra-socks-store.jpg'
@@ -61,6 +63,21 @@ export const aboutContent = {
     ],
     quote:
       "We didn't learn the market from the outside. We learned it by doing the work, one product and one order at a time.",
+  },
+
+  tradeShows: {
+    headline: 'We like to meet in person.',
+    text: 'At trade shows, you can see the socks, feel the yarn, and sit down with us to talk through what you need.',
+    photos: [
+      {
+        src: tradeShowMeeting,
+        alt: 'A meeting around a table at our trade show booth, under the Sierra Socks and Dore signs',
+      },
+      {
+        src: tradeShowTeam,
+        alt: 'Three people at a table with laptops in the Sierra Socks trade show booth',
+      },
+    ],
   },
 
   makingSelling: {
