@@ -54,6 +54,35 @@ export function AboutPage() {
         </Container>
       </section>
 
+      <Section variant="surface" ariaLabelledby="about-video-heading">
+        <Container>
+          <Reveal className="mx-auto max-w-[720px] text-center">
+            <SectionHeader
+              id="about-video-heading"
+              eyebrow={content.video.eyebrow}
+              title={content.video.headline}
+              align="center"
+            />
+            <p className="mt-5 type-body text-muted">{content.video.paragraph}</p>
+          </Reveal>
+
+          <Reveal className="mt-10 lg:mt-12" delay={0.08}>
+            <video
+              src={content.video.src}
+              poster={content.video.poster}
+              width={1280}
+              height={720}
+              controls
+              muted
+              playsInline
+              preload="metadata"
+              aria-label={content.video.label}
+              className="aspect-video h-auto w-full rounded-2xl bg-navy object-contain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            />
+          </Reveal>
+        </Container>
+      </Section>
+
       <Section variant="white" ariaLabelledby="our-story-heading">
         <Container>
           <Reveal>

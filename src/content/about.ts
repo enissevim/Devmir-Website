@@ -22,6 +22,16 @@ export const aboutContent = {
     imageHeight: 1405,
   },
 
+  video: {
+    eyebrow: 'Inside Devmir',
+    headline: 'See Where the Work Happens.',
+    paragraph:
+      'Take a look around our offices, showroom, and warehouse, home to Wear Sierra and Sierra Socks.',
+    src: '/media/wear-sierra-about-us.mp4',
+    poster: '/media/wear-sierra-about-us-poster.jpg',
+    label: 'Video tour of the Devmir offices, showroom, and warehouse (no sound)',
+  },
+
   ourStory: {
     eyebrow: '01 / Our Story',
     headline: 'Founded in Legwear. Built Through Experience.',
