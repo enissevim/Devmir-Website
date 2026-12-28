@@ -1,44 +1,64 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 
 interface AutoplayVideoProps {
   src: string
-  poster?: string
-  className?: string
+  poster: string
 }
 
-export function AutoplayVideo({ src, poster, className = '' }: AutoplayVideoProps) {
+export function AutoplayVideo({ src, poster }: AutoplayVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const prefersReducedMotion = usePrefersReducedMotion()
+  const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
     const video = videoRef.current
-    if (!video || prefersReducedMotion) return
+    if (!video) return
 
     video.muted = true
-    const playPromise = video.play()
-    if (playPromise) {
-      void playPromise.catch(() => {})
+    if (prefersReducedMotion) {
+      video.pause()
+    } else {
+      void video.play().catch(() => {})
     }
   }, [prefersReducedMotion, src])
 
-  if (prefersReducedMotion) {
-    return poster ? <img src={poster} alt="" className={className} /> : null
+  function toggle() {
+    const video = videoRef.current
+    if (!video) return
+    if (video.paused) {
+      void video.play().catch(() => {})
+    } else {
+      video.pause()
+    }
   }
 
   return (
-    <video
-      ref={videoRef}
-      src={src}
-      poster={poster}
-      autoPlay
-      loop
-      muted
-      playsInline
-      preload="auto"
-      aria-hidden="true"
-      tabIndex={-1}
-      className={className}
-    />
+    <div className="relative h-full w-full">
+      <video
+        ref={videoRef}
+        src={src}
+        poster={poster}
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        tabIndex={-1}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className="h-full w-full object-cover"
+      />
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={playing ? 'Pause video' : 'Play video'}
+        className="pressable absolute bottom-3 right-3 flex size-11 items-center justify-center rounded-full bg-white/90 text-navy hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          {playing ? <path d="M4 3h3v10H4zM9 3h3v10H9z" /> : <path d="M5 3l8 5-8 5z" />}
+        </svg>
+      </button>
+    </div>
   )
 }

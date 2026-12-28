@@ -42,7 +42,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 }
 
 const baseClasses =
-  'inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 font-body disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center justify-center gap-2 pressable rounded-md px-6 py-3.5 text-base font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 font-body disabled:cursor-not-allowed disabled:opacity-60'
 
 export function Button(props: ButtonProps) {
   const { children, variant = 'primary', className = '' } = props

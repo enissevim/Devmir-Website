@@ -11,7 +11,7 @@ function FooterLink({ href, label }: { href: string; label: string }) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-sm text-charcoal transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="text-base text-charcoal transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         {label}
       </a>
@@ -23,7 +23,7 @@ function FooterLink({ href, label }: { href: string; label: string }) {
     return (
       <Link
         to={{ pathname: '/', hash }}
-        className="text-sm text-charcoal transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="text-base text-charcoal transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         {label}
       </Link>
@@ -33,7 +33,7 @@ function FooterLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
       to={normalizeInternalPath(href)}
-      className="text-sm text-charcoal transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="text-base text-charcoal transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       {label}
     </Link>
@@ -45,11 +45,11 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-green/10 bg-white pt-20 pb-12">
+    <footer className="border-t border-green/10 bg-white pt-16 pb-10">
       <Container>
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-16">
           <div>
-            <p className="type-label text-muted">Navigation</p>
+            <p className="type-label text-muted">Pages</p>
             <ul className="mt-5 space-y-4">
               {footer.nav.map((item) => (
                 <li key={item.href}>
@@ -73,8 +73,8 @@ export function Footer() {
           <div>
             <p className="type-label text-muted">Contact</p>
             <address className="mt-5 space-y-3 not-italic">
-              <p className="text-sm text-charcoal">{contact.company}</p>
-              <p className="text-sm leading-relaxed text-muted">
+              <p className="text-base text-charcoal">{contact.company}</p>
+              <p className="text-base leading-relaxed text-muted">
                 {contact.address.street}
                 <br />
                 {contact.address.city}, {contact.address.state} {contact.address.zip}
@@ -84,7 +84,7 @@ export function Footer() {
               <p>
                 <a
                   href={contact.phoneHref}
-                  className="text-sm text-charcoal transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="text-base text-charcoal transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {contact.phone}
                 </a>
@@ -92,7 +92,7 @@ export function Footer() {
               <p>
                 <a
                   href={contact.emailHref}
-                  className="text-sm text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="text-base text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {contact.email}
                 </a>
@@ -103,7 +103,7 @@ export function Footer() {
 
         <Rule className="my-12" />
 
-        <p className="text-xs text-muted">
+        <p className="text-sm text-muted">
           © {year} Devmir Legwear Inc. All Rights Reserved.
         </p>
       </Container>

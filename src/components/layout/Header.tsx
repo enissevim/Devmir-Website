@@ -23,7 +23,7 @@ function NavLink({
   active: boolean
 }) {
   const baseClass =
-    'relative py-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2'
+    'relative py-2 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2'
 
   const content = (
     <>
@@ -108,7 +108,7 @@ export function Header() {
           </nav>
 
           <div className="hidden lg:block">
-            <Button as="a" href="/contact/" variant="primary" className="px-5 py-2.5 text-sm">
+            <Button as="a" href="/contact/" variant="primary" className="px-5 py-2.5">
               Contact
             </Button>
           </div>
@@ -124,17 +124,17 @@ export function Header() {
           >
             <span className="relative block h-4 w-5">
               <span
-                className={`absolute left-0 block h-0.5 w-5 bg-navy transition-all duration-300 ${
+                className={`absolute left-0 block h-0.5 w-5 bg-navy transition-[top,rotate,opacity] duration-200 ${
                   menuOpen ? 'top-[7px] rotate-45' : 'top-0'
                 }`}
               />
               <span
-                className={`absolute left-0 top-[7px] block h-0.5 w-5 bg-navy transition-all duration-300 ${
+                className={`absolute left-0 top-[7px] block h-0.5 w-5 bg-navy transition-[top,rotate,opacity] duration-200 ${
                   menuOpen ? 'opacity-0' : 'opacity-100'
                 }`}
               />
               <span
-                className={`absolute left-0 block h-0.5 w-5 bg-navy transition-all duration-300 ${
+                className={`absolute left-0 block h-0.5 w-5 bg-navy transition-[top,rotate,opacity] duration-200 ${
                   menuOpen ? 'top-[7px] -rotate-45' : 'top-[14px]'
                 }`}
               />

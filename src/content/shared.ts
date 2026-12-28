@@ -5,6 +5,7 @@ export const givingBack = {
 
 export const whereWeSell = {
   headline: 'Where we sell',
+  stripLabel: 'Retailers we sell through',
   retailers: ["Kohl's", 'Target', 'JCPenney', 'Amazon', 'Walmart'],
   caption: 'Along with other retailers, wholesale customers, and our own online stores.',
 } as const

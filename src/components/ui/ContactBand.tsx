@@ -1,6 +1,5 @@
 import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
-import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { contactBand } from '@/content/shared'
@@ -12,7 +11,7 @@ export function ContactBand() {
   return (
     <Section variant="accent" ariaLabelledby="contact-band-heading">
       <Container>
-        <Reveal className="mx-auto max-w-2xl text-center">
+        <div className="mx-auto max-w-2xl text-center">
           <SectionHeader
             id="contact-band-heading"
             title={contactBand.headline}
@@ -34,7 +33,7 @@ export function ContactBand() {
               {contact.phone}
             </a>
           </p>
-        </Reveal>
+        </div>
       </Container>
     </Section>
   )

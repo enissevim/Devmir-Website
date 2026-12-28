@@ -3,7 +3,6 @@ import { ContactBand } from '@/components/ui/ContactBand'
 import { Container } from '@/components/ui/Container'
 import { PageIntro } from '@/components/ui/PageIntro'
 import { PlainList } from '@/components/ui/PlainList'
-import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { WhereWeSell } from '@/components/ui/WhereWeSell'
@@ -34,12 +33,12 @@ export function WhatWeDoPage() {
 
       <Section variant="white" className="pt-0 lg:pt-0" ariaLabelledby="how-we-work-heading">
         <Container>
-          <Reveal>
+          <div>
             <SectionHeader id="how-we-work-heading" title={steps.headline} />
             <div className="mt-10">
               <PlainList items={steps.items} />
             </div>
-          </Reveal>
+          </div>
         </Container>
       </Section>
 
@@ -51,7 +50,7 @@ export function WhatWeDoPage() {
           ariaLabelledby={`${audience.id}-heading`}
         >
           <Container>
-            <Reveal>
+            <div>
               <div className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
                 <div>
                   <SectionHeader id={`${audience.id}-heading`} title={audience.headline} />
@@ -59,7 +58,7 @@ export function WhatWeDoPage() {
                 </div>
                 <PlainList items={audience.items} columns={2} />
               </div>
-            </Reveal>
+            </div>
           </Container>
         </Section>
       ))}

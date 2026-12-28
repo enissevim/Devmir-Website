@@ -11,9 +11,9 @@ export const contactMeta = {
 
 export const contactContent = {
   hero: {
-    headline: "Let's Start a Conversation",
-    subcopy:
-      "Have a product you'd like to bring to the U.S.? Looking for a manufacturing or sourcing partner? Interested in retail, wholesale or e-commerce opportunities?\nTell us a little about what you're working on. We'd be happy to learn more.",
+    headline: 'Get in touch.',
+    paragraph:
+      "Tell us what you're working on, or just ask a question. A real person in Pittsboro will read it.",
   },
 
   form: {
@@ -30,18 +30,10 @@ export const contactContent = {
         { value: 'other', label: 'Other' },
       ],
     },
-    submitLabel: "LET'S TALK",
-    emailCta: 'Email us',
-    businessLabel: 'Tell us a little about your business',
+    submitLabel: 'Send message',
+    businessLabel: 'Your message',
     helpLabel: 'What can we help with?',
     successMessage:
-      'Thanks for reaching out. We will read your message and get back to you soon.',
-  },
-
-  cta: {
-    headline: 'Prefer email?',
-    subcopy:
-      'Our team in Pittsboro, North Carolina is here by phone or email if you would rather reach out directly.',
-    button: { label: 'Email us', href: 'mailto:veli@devmir.com' },
+      'Thanks for reaching out. We will read your message and get back to you.',
   },
 } as const

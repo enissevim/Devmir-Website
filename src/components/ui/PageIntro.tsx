@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { Container } from '@/components/ui/Container'
-import { RevealOnLoad } from '@/components/ui/Reveal'
 
 interface PageIntroProps {
   id: string
@@ -13,7 +12,7 @@ export function PageIntro({ id, headline, children, media }: PageIntroProps) {
   return (
     <section className="bg-white py-14 lg:py-24" aria-labelledby={id}>
       <Container>
-        <RevealOnLoad>
+        <div className="page-intro">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
               <h1
@@ -26,7 +25,7 @@ export function PageIntro({ id, headline, children, media }: PageIntroProps) {
             </div>
             <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-surface">{media}</div>
           </div>
-        </RevealOnLoad>
+        </div>
       </Container>
     </section>
   )

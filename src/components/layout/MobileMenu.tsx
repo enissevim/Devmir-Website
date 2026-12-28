@@ -79,7 +79,7 @@ export function MobileMenu({ open, onClose, pathname, hash = '' }: MobileMenuPro
           <button
             type="button"
             onClick={onClose}
-            className="flex h-10 w-10 items-center justify-center text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            className="flex h-11 w-11 items-center justify-center text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             aria-label="Close menu"
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">

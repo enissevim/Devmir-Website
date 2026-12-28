@@ -7,10 +7,9 @@ import { Container } from '@/components/ui/Container'
 import { GivingBack } from '@/components/ui/GivingBack'
 import { PageIntro } from '@/components/ui/PageIntro'
 import { PlainList } from '@/components/ui/PlainList'
-import { Reveal } from '@/components/ui/Reveal'
+import { RetailerStrip } from '@/components/ui/RetailerStrip'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
-import { WhereWeSell } from '@/components/ui/WhereWeSell'
 import { homeContent, homeMeta } from '@/content/home'
 import { normalizeInternalPath } from '@/lib/paths'
 
@@ -27,13 +26,7 @@ export function HomePage() {
       <PageIntro
         id="home-hero-heading"
         headline={hero.headline}
-        media={
-          <AutoplayVideo
-            src={hero.video.src}
-            poster={hero.video.poster}
-            className="h-full w-full object-cover"
-          />
-        }
+        media={<AutoplayVideo src={hero.video.src} poster={hero.video.poster} />}
       >
         <p>{hero.paragraph}</p>
         <div className="flex flex-col gap-3 pt-3 sm:flex-row">
@@ -46,14 +39,16 @@ export function HomePage() {
         </div>
       </PageIntro>
 
+      <RetailerStrip />
+
       <Section variant="surface" id="our-brands" ariaLabelledby="our-brands-heading">
         <Container>
-          <Reveal>
+          <div>
             <SectionHeader id="our-brands-heading" title={ourBrands.headline} />
-          </Reveal>
+          </div>
           <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-10">
-            {ourBrands.brands.map((brand, index) => (
-              <Reveal key={brand.name} delay={index * 0.06}>
+            {ourBrands.brands.map((brand) => (
+              <div key={brand.name}>
                 <article>
                   <img
                     src={brand.image}
@@ -79,7 +74,7 @@ export function HomePage() {
                     </a>
                   </p>
                 </article>
-              </Reveal>
+              </div>
             ))}
           </div>
         </Container>
@@ -87,7 +82,7 @@ export function HomePage() {
 
       <Section variant="white" ariaLabelledby="what-we-do-heading">
         <Container>
-          <Reveal>
+          <div>
             <SectionHeader id="what-we-do-heading" title={whatWeDo.headline} />
             <div className="mt-10">
               <PlainList items={whatWeDo.items} />
@@ -100,13 +95,13 @@ export function HomePage() {
                 </Link>
               ))}
             </div>
-          </Reveal>
+          </div>
         </Container>
       </Section>
 
       <Section variant="white" className="pt-0 lg:pt-0" ariaLabelledby="our-story-heading">
         <Container>
-          <Reveal>
+          <div>
             <div className="grid items-center gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
               <img
                 src={ourStory.image}
@@ -131,12 +126,11 @@ export function HomePage() {
                 </p>
               </div>
             </div>
-          </Reveal>
+          </div>
         </Container>
       </Section>
 
       <GivingBack />
-      <WhereWeSell />
       <ContactBand />
     </>
   )

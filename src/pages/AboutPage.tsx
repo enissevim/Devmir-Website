@@ -3,7 +3,6 @@ import { ContactBand } from '@/components/ui/ContactBand'
 import { Container } from '@/components/ui/Container'
 import { GivingBack } from '@/components/ui/GivingBack'
 import { PageIntro } from '@/components/ui/PageIntro'
-import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { aboutContent, aboutMeta } from '@/content/about'
@@ -35,12 +34,12 @@ export function AboutPage() {
 
       <Section variant="surface" ariaLabelledby="about-video-heading">
         <Container>
-          <Reveal className="mx-auto max-w-[680px] text-center">
+          <div className="mx-auto max-w-[680px] text-center">
             <SectionHeader id="about-video-heading" title={video.headline} align="center" />
             <p className="mt-5 type-body text-muted">{video.paragraph}</p>
-          </Reveal>
+          </div>
 
-          <Reveal className="mt-10 lg:mt-12" delay={0.08}>
+          <div className="mt-10 lg:mt-12">
             <video
               src={video.src}
               poster={video.poster}
@@ -53,13 +52,13 @@ export function AboutPage() {
               aria-label={video.label}
               className="aspect-video h-auto w-full rounded-2xl bg-navy object-contain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             />
-          </Reveal>
+          </div>
         </Container>
       </Section>
 
       <Section variant="white" ariaLabelledby="timeline-heading">
         <Container>
-          <Reveal>
+          <div>
             <SectionHeader id="timeline-heading" title={timeline.headline} />
             <ol className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-3">
               {timeline.steps.map((step) => (
@@ -69,13 +68,13 @@ export function AboutPage() {
                 </li>
               ))}
             </ol>
-          </Reveal>
+          </div>
         </Container>
       </Section>
 
       <Section variant="white" className="pt-0 lg:pt-0" ariaLabelledby="values-heading">
         <Container>
-          <Reveal>
+          <div>
             <div className="grid items-center gap-10 md:grid-cols-[320px_1fr] lg:gap-20">
               <img
                 src={values.image}
@@ -98,7 +97,7 @@ export function AboutPage() {
                 </ul>
               </div>
             </div>
-          </Reveal>
+          </div>
         </Container>
       </Section>
 
