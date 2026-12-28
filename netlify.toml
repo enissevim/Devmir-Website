@@ -5,7 +5,7 @@
 # Not to a service page: browsers may have cached the old redirect the other way.
 [[redirects]]
   from = "/what-we-do"
-  to = "/"
+  to = "/capabilities/"
   status = 302
 
 [[redirects]]

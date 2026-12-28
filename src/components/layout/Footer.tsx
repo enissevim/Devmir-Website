@@ -18,18 +18,6 @@ function FooterLink({ href, label }: { href: string; label: string }) {
     )
   }
 
-  if (href.startsWith('/#')) {
-    const hash = href.slice(1)
-    return (
-      <Link
-        to={{ pathname: '/', hash }}
-        className="text-base text-charcoal transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      >
-        {label}
-      </Link>
-    )
-  }
-
   return (
     <Link
       to={normalizeInternalPath(href)}
@@ -60,7 +48,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="type-label text-muted">Brands</p>
+            <p className="type-label text-muted">Our stores</p>
             <ul className="mt-5 space-y-4">
               {footer.brands.map((brand) => (
                 <li key={brand.href}>

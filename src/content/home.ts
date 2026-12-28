@@ -19,15 +19,23 @@ export const homeMeta = {
 
 export const homeContent = {
   hero: {
-    headline: 'Built on relationships.',
+    headline: 'From global manufacturing to the U.S. marketplace.',
     paragraph:
-      "Since 2002, we've worked across the product journey, from manufacturing and sourcing to retail, e-commerce, and fulfillment. We build our own brands, and we help others bring their products into the U.S. market.",
+      "Built on relationships since 2002. We work across the whole product journey, from manufacturing and sourcing to retail, e-commerce, and fulfillment, for our own brands and for companies entering the U.S. market.",
     primaryCta: { label: "I'm a manufacturer or brand", href: '/u-s-market-entry/' },
     secondaryCta: { label: "I'm a retailer or buyer", href: '/u-s-retailers-partners/' },
     photos: {
-      showroom: { src: showroomImage, alt: 'A wall of colorful socks in the Devmir showroom' },
-      warehouse: { src: warehouseImage, alt: 'Shelves of boxed products in the Devmir warehouse' },
-      building: { src: buildingImage, alt: 'The Devmir building in Pittsboro, North Carolina' },
+      left: {
+        src: showroomImage,
+        alt: 'A wall of colorful socks in the Devmir showroom',
+        position: 'object-right',
+      },
+      main: { src: warehouseImage, alt: 'Shelves of boxed products in the Devmir warehouse' },
+      right: {
+        src: buildingImage,
+        alt: 'The Devmir building in Pittsboro, North Carolina',
+        position: 'object-[72%_50%]',
+      },
     },
   },
 
@@ -53,6 +61,7 @@ export const homeContent = {
     ],
     closing:
       'More than 20 years on both sides means we know where products get stuck, and how to keep them moving.',
+    cta: { label: 'See all our capabilities', href: '/capabilities/' },
   },
 
   marketEntry: {
@@ -126,8 +135,9 @@ export const homeContent = {
         logoHeight: 135,
         image: dotsImage,
         href: 'https://www.sierrasocks.com/',
-        channels: 'Wholesale, private label, retail, and direct to customers',
-        cta: 'Visit Sierra Socks',
+        channels: 'Wholesale, private label, school uniforms, and direct to customers',
+        page: { label: 'About Sierra Socks', href: '/sierra-socks/' },
+        cta: 'Visit the store',
       },
       {
         name: 'Wear Sierra',
@@ -137,7 +147,8 @@ export const homeContent = {
         image: tableclothImage,
         href: 'https://www.wearsierra.com/',
         channels: 'E-commerce, marketplace, and product development',
-        cta: 'Visit Wear Sierra',
+        page: { label: 'About Wear Sierra', href: '/wear-sierra/' },
+        cta: 'Visit the store',
       },
     ],
   },

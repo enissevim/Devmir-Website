@@ -8,11 +8,6 @@ import { useScrolled } from '@/hooks/usePrefersReducedMotion'
 import { MobileMenu } from './MobileMenu'
 import { SiteLogo } from './SiteLogo'
 
-function isActive(href: string, pathname: string, hash: string): boolean {
-  if (href === '/#our-brands') return pathname === '/' && hash === '#our-brands'
-  return pathsMatch(href, pathname)
-}
-
 function NavLink({
   href,
   label,
@@ -34,18 +29,6 @@ function NavLink({
     </>
   )
 
-  if (href.startsWith('/#')) {
-    const hash = href.slice(1)
-    return (
-      <Link
-        to={{ pathname: '/', hash }}
-        className={`${baseClass} text-charcoal hover:text-accent`}
-      >
-        {content}
-      </Link>
-    )
-  }
-
   return (
     <Link
       to={normalizeInternalPath(href)}
@@ -63,7 +46,6 @@ export function Header() {
   const location = useLocation()
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const pathname = location.pathname
-  const hash = location.hash
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
@@ -96,18 +78,18 @@ export function Header() {
         <Container as="div" className="flex h-[84px] items-center justify-between gap-4 xl:gap-8">
           <SiteLogo />
 
-          <nav className="hidden items-center gap-6 xl:gap-8 lg:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-7 xl:flex" aria-label="Main navigation">
             {site.nav.map((item) => (
               <NavLink
                 key={item.href}
                 href={item.href}
                 label={item.label}
-                active={isActive(item.href, pathname, hash)}
+                active={pathsMatch(item.href, pathname)}
               />
             ))}
           </nav>
 
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             <Button as="a" href="/contact/" variant="primary" className="px-5 py-2.5">
               Contact
             </Button>
@@ -116,7 +98,7 @@ export function Header() {
           <button
             ref={menuButtonRef}
             type="button"
-            className="flex h-11 w-11 items-center justify-center text-navy lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            className="flex h-11 w-11 items-center justify-center text-navy xl:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -147,7 +129,6 @@ export function Header() {
         open={menuOpen}
         onClose={closeMenu}
         pathname={pathname}
-        hash={hash}
       />
     </>
   )

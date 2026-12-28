@@ -9,10 +9,9 @@ interface MobileMenuProps {
   open: boolean
   onClose: () => void
   pathname: string
-  hash?: string
 }
 
-export function MobileMenu({ open, onClose, pathname, hash = '' }: MobileMenuProps) {
+export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -57,7 +56,7 @@ export function MobileMenu({ open, onClose, pathname, hash = '' }: MobileMenuPro
   return (
     <div
       id="mobile-menu"
-      className="mobile-menu fixed inset-0 z-[60] lg:hidden"
+      className="mobile-menu fixed inset-0 z-[60] xl:hidden"
       data-open={open}
       inert={!open}
       role="dialog"
@@ -90,27 +89,6 @@ export function MobileMenu({ open, onClose, pathname, hash = '' }: MobileMenuPro
 
         <nav className="flex flex-1 flex-col gap-1 px-6 py-8" aria-label="Mobile navigation">
           {site.nav.map((item) => {
-            const isHash = item.href.startsWith('/#')
-
-            if (isHash) {
-              const active = item.href === '/#our-brands' && pathname === '/' && hash === '#our-brands'
-              const hashValue = item.href.slice(1)
-
-              return (
-                <Link
-                  key={item.href}
-                  to={{ pathname: '/', hash: hashValue }}
-                  onClick={onClose}
-                  className={`rounded-sm px-2 py-4 font-display text-2xl font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                    active ? 'text-accent' : 'text-navy hover:text-accent'
-                  }`}
-                  aria-current={active ? 'page' : undefined}
-                >
-                  {item.label}
-                </Link>
-              )
-            }
-
             const active = pathsMatch(item.href, pathname)
 
             return (

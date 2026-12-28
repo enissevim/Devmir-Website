@@ -13,7 +13,7 @@ export const aboutMeta = {
 
 export const aboutContent = {
   hero: {
-    headline: 'A Pittsboro company since 2002.',
+    headline: 'Built on relationships since 2002.',
     paragraphs: [
       'Devmir was founded in Pittsboro, North Carolina, in 2002. We worked with legwear and with wholesale buyers who cared about quality and consistency.',
       'Socks led us into manufacturing. Manufacturing led to brands of our own, then to retail shelves and online orders. It all still happens within the same company.',

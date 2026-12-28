@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom'
 import { PageMeta } from '@/components/seo/PageMeta'
 import { AutoplayVideo } from '@/components/ui/AutoplayVideo'
 import { Button } from '@/components/ui/Button'
+import { Channels } from '@/components/ui/Channels'
 import { ContactBand } from '@/components/ui/ContactBand'
 import { Container } from '@/components/ui/Container'
 import { GivingBack } from '@/components/ui/GivingBack'
 import { PageIntro } from '@/components/ui/PageIntro'
+import { PhotoTrio } from '@/components/ui/PhotoTrio'
 import { PlainList } from '@/components/ui/PlainList'
 import { RetailerStrip } from '@/components/ui/RetailerStrip'
 import { Section } from '@/components/ui/Section'
@@ -27,32 +29,7 @@ export function HomePage() {
       <PageIntro
         id="home-hero-heading"
         headline={hero.headline}
-        media={
-          <div className="grid grid-cols-2 gap-2.5 md:grid-cols-[1fr_1.7fr_1fr] md:gap-4">
-            <img
-              src={hero.photos.warehouse.src}
-              alt={hero.photos.warehouse.alt}
-              width={1280}
-              height={720}
-              fetchPriority="high"
-              className="col-span-2 h-56 w-full rounded-xl object-cover md:order-2 md:col-span-1 md:h-[21rem]"
-            />
-            <img
-              src={hero.photos.showroom.src}
-              alt={hero.photos.showroom.alt}
-              width={1280}
-              height={720}
-              className="h-44 w-full rounded-xl object-cover object-right md:order-1 md:h-[21rem]"
-            />
-            <img
-              src={hero.photos.building.src}
-              alt={hero.photos.building.alt}
-              width={1280}
-              height={720}
-              className="h-44 w-full rounded-xl object-cover object-[72%_50%] md:order-3 md:h-[21rem]"
-            />
-          </div>
-        }
+        media={<PhotoTrio {...hero.photos} />}
       >
         <p>{hero.paragraph}</p>
         <div className="grid w-fit gap-3 pt-3 sm:max-lg:grid-cols-2">
@@ -88,6 +65,11 @@ export function HomePage() {
           </div>
           <p className="mt-14 max-w-[46rem] font-display text-2xl font-semibold leading-snug text-navy text-balance">
             {bothSides.closing}
+          </p>
+          <p className="mt-6">
+            <Link to={bothSides.cta.href} className={textLink}>
+              {bothSides.cta.label}
+            </Link>
           </p>
         </Container>
       </Section>
@@ -157,10 +139,8 @@ export function HomePage() {
             {ourBrands.brands.map((brand) => (
               <div key={brand.name}>
                 <article>
-                  <a
-                    href={brand.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    to={brand.page.href}
                     tabIndex={-1}
                     aria-hidden="true"
                     className="brand-photo block overflow-hidden rounded-2xl"
@@ -174,7 +154,7 @@ export function HomePage() {
                       loading="lazy"
                       decoding="async"
                     />
-                  </a>
+                  </Link>
                   <h3 className="mt-7">
                     <img
                       src={brand.logo}
@@ -188,11 +168,15 @@ export function HomePage() {
                   </h3>
                   <p className="mt-5 max-w-[30rem] type-body text-muted">{brand.text}</p>
                   <p className="mt-3 text-base text-charcoal">{brand.channels}</p>
-                  <p className="mt-5">
+                  <p className="mt-5 flex flex-wrap gap-x-7 gap-y-3">
+                    <Link to={brand.page.href} className={textLink}>
+                      {brand.page.label}
+                    </Link>
                     <a
                       href={brand.href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${brand.cta}, ${brand.name}`}
                       className={textLink}
                     >
                       {brand.cta}
@@ -205,7 +189,9 @@ export function HomePage() {
         </Container>
       </Section>
 
-      <Section variant="white" ariaLabelledby="our-story-heading">
+      <Channels />
+
+      <Section variant="surface" ariaLabelledby="our-story-heading">
         <Container>
           <div>
             <div className="grid items-center gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">

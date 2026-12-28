@@ -15,8 +15,15 @@ export function IntroActions({ primary, secondary }: { primary: Action; secondar
       <Button as="a" href={primary.href} variant="light">
         {primary.label}
       </Button>
-      {secondary.href.startsWith('#') ? (
-        <a href={secondary.href} className={className}>
+      {/^(#|https:)/.test(secondary.href) ? (
+        <a
+          href={secondary.href}
+          className={className}
+          {...(secondary.href.startsWith('https:') && {
+            target: '_blank',
+            rel: 'noopener noreferrer',
+          })}
+        >
           {secondary.label}
         </a>
       ) : (
