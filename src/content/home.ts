@@ -1,6 +1,6 @@
 import entranceImage from '@/assets/images/devmir-entrance.jpg'
 import showroomImage from '@/assets/images/showroom.jpg'
-import stockImage from '@/assets/images/showroom-stock.jpg'
+import scarvesImage from '@/assets/images/showroom-scarves.jpg'
 import { site } from '@/content/site'
 
 export const homeMeta = {
@@ -56,7 +56,7 @@ export const homeContent = {
       'U.S. warehousing, distribution, and fulfillment',
       'Retail and marketplace coordination',
     ],
-    photo: { src: stockImage, alt: 'Folded sweaters and packaged shirts stacked in the Devmir showroom' },
+    photo: { src: scarvesImage, alt: 'Scarves and packaged textiles on display in the Devmir showroom' },
   },
 
   marketEntry: {
