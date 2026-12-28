@@ -3,6 +3,7 @@ import { ContactBand } from '@/components/ui/ContactBand'
 import { Container } from '@/components/ui/Container'
 import { IntroActions } from '@/components/ui/IntroActions'
 import { PageIntro } from '@/components/ui/PageIntro'
+import { PhotoTrio } from '@/components/ui/PhotoTrio'
 import { PlainList } from '@/components/ui/PlainList'
 import { RetailerStrip } from '@/components/ui/RetailerStrip'
 import { Section } from '@/components/ui/Section'
@@ -19,16 +20,7 @@ export function RetailersPartnersPage() {
       <PageIntro
         id="retailers-heading"
         headline={hero.headline}
-        media={
-          <img
-            src={hero.image}
-            alt={hero.imageAlt}
-            width={1280}
-            height={720}
-            fetchPriority="high"
-            className="h-64 w-full rounded-xl object-cover md:h-[26rem]"
-          />
-        }
+        media={<PhotoTrio {...hero.photos} />}
       >
         <p>{hero.paragraph}</p>
         <IntroActions primary={hero.primaryCta} secondary={hero.secondaryCta} />

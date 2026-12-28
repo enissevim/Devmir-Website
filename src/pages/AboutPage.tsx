@@ -4,6 +4,7 @@ import { ContactBand } from '@/components/ui/ContactBand'
 import { Container } from '@/components/ui/Container'
 import { GivingBack } from '@/components/ui/GivingBack'
 import { PageIntro } from '@/components/ui/PageIntro'
+import { PhotoTrio } from '@/components/ui/PhotoTrio'
 import { PlainList } from '@/components/ui/PlainList'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
@@ -20,16 +21,7 @@ export function AboutPage() {
       <PageIntro
         id="about-hero-heading"
         headline={hero.headline}
-        media={
-          <img
-            src={hero.image}
-            alt={hero.imageAlt}
-            width={1280}
-            height={720}
-            fetchPriority="high"
-            className="h-64 w-full rounded-xl object-cover object-[50%_62%] md:h-[26rem]"
-          />
-        }
+        media={<PhotoTrio {...hero.photos} />}
       >
         {hero.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>

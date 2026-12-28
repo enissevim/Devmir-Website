@@ -1,5 +1,7 @@
 import aerialImage from '@/assets/images/devmir-aerial.jpg'
+import buildingImage from '@/assets/images/devmir-building.jpg'
 import storeImage from '@/assets/images/sierra-socks-store.jpg'
+import textilesImage from '@/assets/images/warehouse-textiles.jpg'
 import { site } from '@/content/site'
 
 export const aboutMeta = {
@@ -18,8 +20,22 @@ export const aboutContent = {
       'Devmir was founded in Pittsboro, North Carolina, in 2002. We worked with legwear and with wholesale buyers who cared about quality and consistency.',
       'Socks led us into manufacturing. Manufacturing led to brands of our own, then to retail shelves and online orders. It all still happens within the same company.',
     ],
-    image: aerialImage,
-    imageAlt: 'The Devmir offices and warehouse in Pittsboro, seen from above',
+    photos: {
+      left: {
+        src: buildingImage,
+        alt: 'The Devmir building in Pittsboro, North Carolina',
+        position: 'object-[72%_50%]',
+      },
+      main: {
+        src: aerialImage,
+        alt: 'The Devmir offices and warehouse in Pittsboro, seen from above',
+      },
+      right: {
+        src: textilesImage,
+        alt: 'Folded textiles and boxed stock in the Devmir warehouse',
+        position: 'object-[22%_50%]',
+      },
+    },
   },
 
   video: {

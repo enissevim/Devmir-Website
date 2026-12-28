@@ -1,4 +1,6 @@
-import heroImage from '@/assets/images/warehouse-textiles.jpg'
+import aerialImage from '@/assets/images/devmir-aerial.jpg'
+import buildingImage from '@/assets/images/devmir-building.jpg'
+import textilesImage from '@/assets/images/warehouse-textiles.jpg'
 import { site } from '@/content/site'
 
 export const marketEntryMeta = {
@@ -17,8 +19,21 @@ export const marketEntryContent = {
       'Before helping others enter the U.S. market, we built brands, sold through retail and marketplaces, and learned what it takes day to day. Now we help established international manufacturers and brands find their place in the U.S.',
     primaryCta: { label: "Let's talk", href: '/contact/' },
     secondaryCta: { label: 'How we help', href: '#how-we-help' },
-    image: heroImage,
-    imageAlt: 'Folded textiles and boxed stock in the Devmir warehouse',
+    photos: {
+      left: {
+        src: aerialImage,
+        alt: 'The Devmir offices and warehouse in Pittsboro, seen from above',
+      },
+      main: {
+        src: textilesImage,
+        alt: 'Folded textiles and boxed stock in the Devmir warehouse',
+      },
+      right: {
+        src: buildingImage,
+        alt: 'The Devmir building in Pittsboro, North Carolina',
+        position: 'object-[72%_50%]',
+      },
+    },
   },
 
   howWeHelp: {

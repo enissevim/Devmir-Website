@@ -1,4 +1,6 @@
-import heroImage from '@/assets/images/showroom.jpg'
+import showroomImage from '@/assets/images/showroom.jpg'
+import storeImage from '@/assets/images/sierra-socks-store.jpg'
+import tableclothImage from '@/assets/images/wear-sierra-tablecloth.jpg'
 import { site } from '@/content/site'
 
 export const retailersMeta = {
@@ -17,8 +19,22 @@ export const retailersContent = {
       'We work with U.S. retailers, e-commerce marketplaces, wholesalers, and private-label customers, combining international sourcing relationships with hands-on U.S. retail and marketplace experience.',
     primaryCta: { label: "Let's talk", href: '/contact/' },
     secondaryCta: { label: 'What we offer', href: '#what-we-offer' },
-    image: heroImage,
-    imageAlt: 'The Devmir showroom, with a wall of colorful socks',
+    photos: {
+      left: {
+        src: showroomImage,
+        alt: 'A wall of colorful socks in the Devmir showroom',
+        position: 'object-right',
+      },
+      main: {
+        src: tableclothImage,
+        alt: 'A lemon print tablecloth on a dining table',
+      },
+      right: {
+        src: storeImage,
+        alt: 'A Sierra Socks display inside a retail store',
+        position: 'object-top',
+      },
+    },
   },
 
   whatWeOffer: {

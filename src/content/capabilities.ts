@@ -1,3 +1,5 @@
+import argyleImage from '@/assets/images/sierra-socks-argyle.jpg'
+import storeImage from '@/assets/images/sierra-socks-store.jpg'
 import warehouseImage from '@/assets/images/warehouse.jpg'
 import { site } from '@/content/site'
 
@@ -17,8 +19,21 @@ export const capabilitiesContent = {
       'Devmir does more than make and ship products. With more than 20 years in textiles, sourcing, and U.S. retail, we can support a product at every stage, or only at the stage where you need help.',
     primaryCta: { label: "Let's talk", href: '/contact/' },
     secondaryCta: { label: 'See each stage', href: '#stages' },
-    image: warehouseImage,
-    imageAlt: 'Shelves of boxed products in the Devmir warehouse',
+    photos: {
+      left: {
+        src: argyleImage,
+        alt: 'A stack of folded argyle socks in five colors',
+      },
+      main: {
+        src: warehouseImage,
+        alt: 'Shelves of boxed products in the Devmir warehouse',
+      },
+      right: {
+        src: storeImage,
+        alt: 'A Sierra Socks display inside a retail store',
+        position: 'object-top',
+      },
+    },
   },
 
   stages: {
