@@ -1,5 +1,5 @@
 import dotsImage from '@/assets/images/sierra-socks-dots.jpg'
-import tableclothImage from '@/assets/images/wear-sierra-tablecloth.jpg'
+import beddingImage from '@/assets/images/wear-sierra-bedding.jpg'
 import kohlsLogo from '@/assets/logos/kohls.svg'
 import targetLogo from '@/assets/logos/target.svg'
 import jcpenneyLogo from '@/assets/logos/jcpenney.svg'
@@ -76,8 +76,8 @@ export const brandCards = [
     name: 'Wear Sierra',
     text: 'A curated marketplace for style, comfort, and home, connecting our own products and more than 20 brands with U.S. shoppers.',
     tags: ['E-commerce', 'Retail marketplaces', 'Brand partners'],
-    image: tableclothImage,
-    imageAlt: 'A lemon print tablecloth on a dining table',
+    image: beddingImage,
+    imageAlt: 'White quilted bedding and matching pillows beside a sunlit window',
     page: '/wear-sierra/',
     store: 'https://www.wearsierra.com/',
   },
