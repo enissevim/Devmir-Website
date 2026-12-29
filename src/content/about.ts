@@ -1,6 +1,6 @@
 import frontImage from '@/assets/images/devmir-front.jpg'
 import showroomImage from '@/assets/images/showroom-entry.jpg'
-import entranceImage from '@/assets/images/sierra-socks-entrance.jpg'
+import warehouseImage from '@/assets/images/warehouse-textiles.jpg'
 import sockRacksImage from '@/assets/images/sock-racks.jpg'
 import tradeShowTeam from '@/assets/images/trade-show-team.jpg'
 import { site } from '@/content/site'
@@ -70,7 +70,7 @@ export const aboutContent = {
     poster: '/media/wear-sierra-about-us-poster.jpg',
     label: 'Video tour of the Devmir offices, showroom, and warehouse (no sound)',
     photos: [
-      { src: entranceImage, alt: 'The Sierra Socks entrance at the Devmir building' },
+      { src: warehouseImage, alt: 'Boxes and stacks of folded textiles along a Devmir warehouse aisle' },
       { src: showroomImage, alt: 'Table linens and clothing at the entrance to the Devmir showroom' },
       { src: sockRacksImage, alt: 'Patterned Sierra Socks on display in the showroom' },
     ],
