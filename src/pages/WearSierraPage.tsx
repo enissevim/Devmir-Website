@@ -1,3 +1,4 @@
+import { BrandPartners } from '@/components/ui/BrandPartners'
 import { PageMeta } from '@/components/seo/PageMeta'
 import { Channels, Cta, Details, Heading, PageHero, Section, Split } from '@/components/ui/Blocks'
 import { Btn } from '@/components/ui/Btn'
@@ -29,11 +30,9 @@ export function WearSierraPage() {
 
       <Section>
         <Heading eyebrow={brands.eyebrow} title={brands.title} text={brands.text} />
-        <ul className="namelist">
-          {brands.names.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
+        <div className="featured-brands">
+          <BrandPartners />
+        </div>
       </Section>
 
       <Section cream>
