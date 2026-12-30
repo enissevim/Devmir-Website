@@ -754,3 +754,31 @@ button:focus-visible {
     grid-column: auto;
   }
 }
+
+.featured-brands {
+  margin-top: clamp(36px, 5vw, 72px);
+  text-align: center;
+}
+
+.featured-brands ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  background: white;
+  padding: clamp(14px, 3vw, 40px) 0;
+  row-gap: clamp(22px, 3vw, 42px);
+}
+
+.featured-brands svg {
+  display: block;
+  width: min(80%, 140px);
+  height: auto;
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+@media (min-width: 760px) {
+  .featured-brands ul {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
