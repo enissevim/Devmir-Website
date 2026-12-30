@@ -73,7 +73,7 @@ export function MarketplacesPage() {
           </div>
         </Split>
         <div className="featured-brands">
-          <h3 className="eyebrow">Featured brands</h3>
+          <h3 className="eyebrow">Trusted Brand Partners</h3>
           <ul>
             {featuredBrands.map(({ name, logo }) => (
               <li key={name}>
