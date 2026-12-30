@@ -66,9 +66,9 @@ export const aboutContent = {
     headline: 'Come on in.',
     paragraph:
       'Take a look around our offices, showroom, and warehouse, home to Wear Sierra and Sierra Socks.',
-    src: '/media/wear-sierra-about-us.mp4',
+    src: '/media/wear-sierra-about-us.mp4?v=carolina',
     poster: '/media/wear-sierra-about-us-poster.jpg',
-    label: 'Video tour of the Devmir offices, showroom, and warehouse (no sound)',
+    label: 'Video tour of the Devmir offices, showroom, and warehouse with instrumental music',
     photos: [
       { src: towelsImage, alt: 'Black and white striped Wear Sierra towels hanging from a brass rail' },
       { src: showroomImage, alt: 'Table linens and clothing at the entrance to the Devmir showroom' },
