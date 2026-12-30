@@ -206,11 +206,16 @@ const icons: Record<FeatureIcon, ReactNode> = {
   ),
 }
 
-export function Features() {
+const capabilityIds = {
+  factory: 'product-development', globe: 'manufacturing-sourcing', box: 'wholesale',
+  shop: 'retail-development', screen: 'ecommerce', truck: 'fulfillment',
+}
+
+export function Features({ detailed = false }: { detailed?: boolean }) {
   return (
     <div className="feature-grid">
       {features.map((feature) => (
-        <div key={feature.title} className="feature">
+        <div key={feature.title} id={detailed ? capabilityIds[feature.icon] : undefined} className="feature">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             {icons[feature.icon]}
           </svg>

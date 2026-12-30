@@ -11,20 +11,31 @@ const navLinkClass = (active: boolean) =>
     active ? 'border-gold text-gold-dark' : 'border-transparent hover:text-gold-dark'
   }`
 
-function BrandMenu({ pathname }: { pathname: string }) {
-  const [open, setOpen] = useState(false)
+type MenuGroup = Extract<(typeof site.nav)[number], { id: string }>
+
+function NavGroup({ group, open, setGroup }: {
+  group: MenuGroup
+  open: boolean
+  setGroup: (id: string | null) => void
+}) {
+  const { pathname, search, hash } = useLocation()
+  const current = pathname + search + hash
+  const active = group.links.some((item) => pathsMatch(item.href, current)) ||
+    (group.id === 'capabilities' && pathsMatch(pathname, '/capabilities/') && hash !== '#private-label')
+  const menuId = group.id + '-menu'
   const rootRef = useRef<HTMLLIElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const active = site.brandNav.some((item) => pathsMatch(item.href, pathname))
+  const setOpen = (next: boolean) => setGroup(next ? group.id : null)
 
   return (
     <li
+      data-nav-group={group.id}
       ref={rootRef}
       className="relative"
       onPointerEnter={(event) => event.pointerType === 'mouse' && setOpen(true)}
       onPointerLeave={(event) => event.pointerType === 'mouse' && setOpen(false)}
       onBlur={(event) => {
-        if (!rootRef.current?.contains(event.relatedTarget)) setOpen(false)
+        if (open && !rootRef.current?.contains(event.relatedTarget)) setOpen(false)
       }}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && open) {
@@ -38,25 +49,24 @@ function BrandMenu({ pathname }: { pathname: string }) {
         type="button"
         className={`${navLinkClass(active)} inline-flex cursor-pointer items-center gap-1.5 font-bold`}
         aria-expanded={open}
-        aria-controls="brand-menu"
+        aria-controls={menuId}
         onClick={(event) => {
-          // A mouse has already opened it by pointing at it.
-          if (event.detail === 0 || !open) setOpen((current) => !current)
+          if (event.detail === 0 || !open || !window.matchMedia('(hover: hover)').matches) setOpen(!open)
         }}
       >
-        Our Brands
+        {group.label}
         <svg width="10" height="7" viewBox="0 0 10 7" fill="none" aria-hidden="true">
           <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.6" />
         </svg>
       </button>
-      <div id="brand-menu" hidden={!open} className="absolute -left-5 top-full pt-3">
+      <div id={menuId} hidden={!open} className="absolute -left-5 top-full pt-3">
         <ul className="min-w-48 border border-border bg-white px-5 py-3 shadow-[0_14px_30px_#12251a22]">
-          {site.brandNav.map((item) => (
+          {group.links.map((item) => (
             <li key={item.href}>
               <Link
                 to={item.href}
                 className="block py-2 hover:text-gold-dark"
-                aria-current={pathsMatch(item.href, pathname) ? 'page' : undefined}
+                aria-current={pathsMatch(item.href, current) ? 'page' : undefined}
                 onClick={() => setOpen(false)}
               >
                 {item.label}
@@ -72,6 +82,18 @@ function BrandMenu({ pathname }: { pathname: string }) {
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
+  const [group, setGroup] = useState<string | null>(null)
+  useEffect(() => {
+    setGroup(null)
+  }, [location])
+  useEffect(() => {
+    if (!group) return
+    const dismiss = (event: PointerEvent) => {
+      if (event.target instanceof Element && !event.target.closest('[data-nav-group]')) setGroup(null)
+    }
+    document.addEventListener('pointerdown', dismiss)
+    return () => document.removeEventListener('pointerdown', dismiss)
+  }, [group])
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const pathname = location.pathname
 
@@ -103,18 +125,11 @@ export function Header() {
           <SiteLogo />
 
           <nav className="hidden lg:block" aria-label="Main navigation">
-            <ul className="flex items-center gap-4 whitespace-nowrap text-[0.86rem] font-bold xl:gap-7 xl:text-[0.9rem]">
-              <li className="hidden xl:block">
-                <Link
-                  to="/"
-                  className={navLinkClass(pathname === '/')}
-                  aria-current={pathname === '/' ? 'page' : undefined}
-                >
-                  Home
-                </Link>
-              </li>
-              {([...site.nav, 'brands', site.marketplaceLink] as const).map((item) => {
-                if (item === 'brands') return <BrandMenu key="brands" pathname={pathname} />
+            <ul className="flex items-center gap-3 whitespace-nowrap text-[0.86rem] font-bold xl:gap-6 xl:text-[0.9rem]">
+              {site.nav.map((item) => {
+                if ('links' in item) {
+                  return <NavGroup key={item.id} group={item} open={group === item.id} setGroup={setGroup} />
+                }
                 const active = pathsMatch(item.href, pathname)
                 return (
                   <li key={item.href}>

@@ -15,7 +15,7 @@ export function MarketEntryPage() {
         <Steps items={howWeHelp.steps} four />
       </Section>
 
-      <Section cream>
+      <Section cream id="manufacturers">
         <Heading eyebrow="Who it's for" title={whoItsFor.headline} text={whoItsFor.intro} />
         <Details items={whoItsFor.items} three />
       </Section>

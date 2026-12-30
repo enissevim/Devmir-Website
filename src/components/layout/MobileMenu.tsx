@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { site } from '@/content/site'
 import { Btn } from '@/components/ui/Btn'
@@ -12,6 +12,10 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
+  const [expanded, setExpanded] = useState<string | null>(null)
+  useEffect(() => {
+    if (!open) setExpanded(null)
+  }, [open])
   const panelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -88,7 +92,27 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
         </div>
 
         <nav className="flex flex-1 flex-col gap-1 px-6 py-8" aria-label="Mobile navigation">
-          {[{ label: 'Home', href: '/' }, ...site.nav, ...site.brandNav, site.marketplaceLink].map((item) => {
+          {site.nav.map((item) => {
+            if ('links' in item) {
+              const visible = expanded === item.id
+              return (
+                <div key={item.id} className="border-b border-border">
+                  <button type="button" aria-expanded={visible} aria-controls={'mobile-' + item.id}
+                    className="flex w-full items-center justify-between px-1 py-3.5 font-display text-2xl text-accent"
+                    onClick={() => setExpanded(visible ? null : item.id)}>
+                    {item.label}<span aria-hidden="true">{visible ? '−' : '+'}</span>
+                  </button>
+                  {visible && (
+                    <div id={'mobile-' + item.id} className="pb-2 pl-4">
+                      {item.links.map((link) => (
+                        <Link key={link.href} to={link.href} onClick={onClose}
+                          className="block py-3 text-accent">{link.label}</Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            }
             const active = pathsMatch(item.href, pathname)
 
             return (

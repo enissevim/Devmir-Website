@@ -21,17 +21,40 @@ export const site = {
   },
 
   nav: [
+    { label: 'Home', href: '/' },
     { label: 'About', href: '/about/' },
-    { label: 'Capabilities', href: '/capabilities/' },
+    {
+      label: 'Capabilities',
+      id: 'capabilities',
+      links: [
+        { label: 'Product Development', href: '/capabilities/#product-development' },
+        { label: 'Manufacturing & Sourcing', href: '/capabilities/#manufacturing-sourcing' },
+        { label: 'Quality Control', href: '/capabilities/#quality-control' },
+        { label: 'Warehousing & Fulfillment', href: '/capabilities/#fulfillment' },
+        { label: 'E-Commerce Management', href: '/capabilities/#ecommerce' },
+      ],
+    },
     { label: 'Global Operations', href: '/global-operations/' },
-    { label: 'U.S. Market Entry', href: '/u-s-market-entry/' },
-  ],
-
-  marketplaceLink: { label: 'Marketplaces', href: '/marketplaces/' },
-
-  brandNav: [
-    { label: 'Sierra Socks', href: '/sierra-socks/' },
-    { label: 'Wear Sierra', href: '/wear-sierra/' },
+    {
+      label: 'Partnerships',
+      id: 'partnerships',
+      links: [
+        { label: 'International Manufacturers', href: '/u-s-market-entry/#manufacturers' },
+        { label: 'U.S. Market Entry', href: '/u-s-market-entry/' },
+        { label: 'Retail & Wholesale', href: '/u-s-retailers-partners/' },
+        { label: 'Private Label', href: '/capabilities/#private-label' },
+        { label: 'Become a Brand Partner', href: '/contact/?topic=brand-partnership' },
+      ],
+    },
+    {
+      label: 'Our Brands',
+      id: 'brands',
+      links: [
+        { label: 'Sierra Socks', href: '/sierra-socks/' },
+        { label: 'Wear Sierra', href: '/wear-sierra/' },
+      ],
+    },
+    { label: 'Marketplaces', href: '/marketplaces/' },
   ],
 
   contactLink: { label: 'Contact Us', href: '/contact/' },

@@ -14,10 +14,14 @@ export function CapabilitiesPage() {
 
       <Section>
         <Heading {...core} />
-        <Features />
+        <Features detailed />
+        <div id="quality-control" className="mt-10 border-t border-border pt-6">
+          <h3>Quality Control</h3>
+          <p className="mt-3">Our sourcing team works with factory partners to align production with your product specifications, materials, packaging, and labeling requirements.</p>
+        </div>
       </Section>
 
-      <Section cream>
+      <Section cream id="private-label">
         <Split {...privateLabel}>
           <div className="actions">
             <Btn href="/contact/?topic=private-label">Discuss Your Product</Btn>
