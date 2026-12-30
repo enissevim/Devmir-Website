@@ -99,7 +99,7 @@ export function ContactPage() {
 
     if (import.meta.env.DEV) {
       setError(
-        'Contact form submissions are processed on the deployed Netlify site. Please email veli@devmir.com directly.',
+        'Contact form submissions are processed on the deployed Netlify site. Please email info@devmir.com directly.',
       )
       return
     }
@@ -113,7 +113,7 @@ export function ContactPage() {
       await submitNetlifyForm(form)
       setSubmitted(true)
     } catch {
-      setError('Something went wrong. Please email us directly at veli@devmir.com.')
+      setError('Something went wrong. Please email us directly at info@devmir.com.')
     } finally {
       submittingRef.current = false
       setSubmitting(false)

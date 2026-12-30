@@ -16,8 +16,8 @@ export const site = {
     },
     phone: '919-545-5500',
     phoneHref: 'tel:+19195455500',
-    email: 'veli@devmir.com',
-    emailHref: 'mailto:veli@devmir.com',
+    email: 'info@devmir.com',
+    emailHref: 'mailto:info@devmir.com',
   },
 
   nav: [
