@@ -88,7 +88,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
         </div>
 
         <nav className="flex flex-1 flex-col gap-1 px-6 py-8" aria-label="Mobile navigation">
-          {[...site.nav, ...site.brandNav].map((item) => {
+          {[{ label: 'Home', href: '/' }, ...site.nav, ...site.brandNav, site.marketplaceLink].map((item) => {
             const active = pathsMatch(item.href, pathname)
 
             return (

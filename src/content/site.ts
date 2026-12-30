@@ -25,15 +25,16 @@ export const site = {
     { label: 'Capabilities', href: '/capabilities/' },
     { label: 'Global Operations', href: '/global-operations/' },
     { label: 'U.S. Market Entry', href: '/u-s-market-entry/' },
-    { label: 'Marketplaces', href: '/marketplaces/' },
   ],
+
+  marketplaceLink: { label: 'Marketplaces', href: '/marketplaces/' },
 
   brandNav: [
     { label: 'Sierra Socks', href: '/sierra-socks/' },
     { label: 'Wear Sierra', href: '/wear-sierra/' },
   ],
 
-  contactLink: { label: 'Partner With Us', href: '/contact/' },
+  contactLink: { label: 'Contact Us', href: '/contact/' },
 
   footer: {
     text: 'Connecting global textile manufacturing with the U.S. retail and e-commerce market since 2002.',

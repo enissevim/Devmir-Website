@@ -113,7 +113,8 @@ export function Header() {
                   Home
                 </Link>
               </li>
-              {site.nav.map((item) => {
+              {([...site.nav, 'brands', site.marketplaceLink] as const).map((item) => {
+                if (item === 'brands') return <BrandMenu key="brands" pathname={pathname} />
                 const active = pathsMatch(item.href, pathname)
                 return (
                   <li key={item.href}>
@@ -127,7 +128,6 @@ export function Header() {
                   </li>
                 )
               })}
-              <BrandMenu pathname={pathname} />
               <li>
                 <Btn href={site.contactLink.href} className="!min-h-[42px] !px-4 !py-2.5 !text-[0.9rem]">
                   {site.contactLink.label}
