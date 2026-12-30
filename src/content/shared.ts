@@ -1,5 +1,7 @@
 import dotsImage from '@/assets/images/sierra-socks-dots.jpg'
 import apparelImage from '@/assets/images/showroom-apparel.jpg'
+import faireLogo from '@/assets/logos/faire.svg'
+import cencoraLogo from '@/assets/logos/cencora.png'
 import kohlsLogo from '@/assets/logos/kohls.svg'
 import targetLogo from '@/assets/logos/target.svg'
 import jcpenneyLogo from '@/assets/logos/jcpenney.svg'
@@ -56,6 +58,8 @@ export const channels = [
   { name: 'Wayfair', logo: wayfairLogo, height: 34 },
   { name: 'Etsy', logo: etsyLogo, height: 38 },
   { name: 'Google Shopping', logo: googleShoppingLogo, height: 56 },
+  { name: 'Faire', logo: faireLogo, height: 18 },
+  { name: 'Cencora', logo: cencoraLogo, height: 22 },
   { name: 'Wear Sierra', logo: wearSierraLogo, height: 32 },
   { name: 'Sierra Socks', logo: sierraSocksLogo, height: 34 },
 ] as const

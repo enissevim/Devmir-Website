@@ -626,7 +626,7 @@ button:focus-visible {
   }
 
   .market-row {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .namelist {
@@ -786,5 +786,11 @@ button:focus-visible {
   .featured-brands ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     padding-inline: 10px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .market-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
