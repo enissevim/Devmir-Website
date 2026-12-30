@@ -791,6 +791,28 @@ button:focus-visible {
 
 @media (min-width: 1024px) {
   .market-row {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
+}
+
+.market.private-label {
+  flex-direction: column;
+  background: #fff;
+  color: #19332e;
+  font: 22px Georgia, serif;
+  text-align: center;
+  padding-inline: 6px;
+}
+
+.private-label span {
+  margin-top: 6px;
+  font: bold 10px Arial, sans-serif;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #7b6744;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .market-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .market-row li:nth-last-child(-n+2) { grid-column: span 2; }
 }

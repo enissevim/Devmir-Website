@@ -1,5 +1,6 @@
 import dotsImage from '@/assets/images/sierra-socks-dots.jpg'
 import apparelImage from '@/assets/images/showroom-apparel.jpg'
+import makerplaceLogo from '@/assets/logos/makerplace.png'
 import faireLogo from '@/assets/logos/faire.svg'
 import cencoraLogo from '@/assets/logos/cencora.png'
 import kohlsLogo from '@/assets/logos/kohls.svg'
@@ -60,6 +61,7 @@ export const channels = [
   { name: 'Google Shopping', logo: googleShoppingLogo, height: 56 },
   { name: 'Faire', logo: faireLogo, height: 18 },
   { name: 'Cencora', logo: cencoraLogo, height: 22 },
+  { name: 'MakerPlace by Michaels', logo: makerplaceLogo, height: 24 },
   { name: 'Wear Sierra', logo: wearSierraLogo, height: 32 },
   { name: 'Sierra Socks', logo: sierraSocksLogo, height: 34 },
 ] as const

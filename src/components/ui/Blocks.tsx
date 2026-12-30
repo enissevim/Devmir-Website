@@ -230,6 +230,7 @@ export function Channels() {
           <img src={channel.logo} alt={channel.name} style={{ height: channel.height }} />
         </li>
       ))}
+      <li className="market private-label">Private Label <span>for our customers</span></li>
     </ul>
   )
 }
