@@ -756,7 +756,7 @@ button:focus-visible {
 }
 
 .featured-brands {
-  max-width: 1044px;
+  width: 100%;
   margin: 40px auto 0;
   text-align: center;
 }
