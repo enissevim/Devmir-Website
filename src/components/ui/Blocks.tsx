@@ -13,6 +13,7 @@ interface PageLink {
 }
 
 interface Photo {
+  readonly caption?: string
   readonly src: string
   readonly alt: string
   /** CSS object-position, when the subject is off center. */
@@ -99,16 +100,27 @@ export function Split({
   photoFirst?: boolean
   children?: ReactNode
 }) {
+  const image = (
+    <img
+      src={photo.src}
+      alt={photo.alt}
+      className={`photo ${photoFirst ? '' : 'min-[900px]:order-2'}`}
+      style={photo.position ? { objectPosition: photo.position } : undefined}
+      loading="lazy"
+      decoding="async"
+    />
+  )
+  const order = photoFirst ? '' : 'min-[900px]:order-2'
   return (
     <div className="split">
-      <img
-        src={photo.src}
-        alt={photo.alt}
-        className={`photo ${photoFirst ? '' : 'min-[900px]:order-2'}`}
-        style={photo.position ? { objectPosition: photo.position } : undefined}
-        loading="lazy"
-        decoding="async"
-      />
+      {photo.caption ? (
+        <figure className={order}>
+          {image}
+          <figcaption className="mt-2 text-sm text-muted">{photo.caption}</figcaption>
+        </figure>
+      ) : (
+        image
+      )}
       <div className="copy">
         <p className="eyebrow">{eyebrow}</p>
         <h2>{title}</h2>

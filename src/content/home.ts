@@ -1,5 +1,5 @@
 import entranceImage from '@/assets/images/devmir-entrance.jpg'
-import clothingRackImage from '@/assets/images/wear-sierra-clothing-rack.jpg'
+import productionImage from '@/assets/images/alex-textile-hosiery.jpg'
 import scarvesImage from '@/assets/images/showroom-scarves.jpg'
 import { site } from '@/content/site'
 
@@ -35,7 +35,7 @@ export const homeContent = {
       'We have spent more than two decades working with textiles, from manufacturing and international trade to retail and customer fulfillment. We understand the challenges of making a product as well as what it takes to sell it.',
       'That combination makes Devmir an experienced partner for businesses looking to bring quality products to the American marketplace.',
     ],
-    photo: { src: clothingRackImage, alt: 'Pink, red and neutral garments on wooden hangers in sunlight' },
+    photo: { src: productionImage, alt: 'A row of circular knitting machines at Alex Textile in Armenia', caption: 'Alex Textile hosiery production facility, Armenia' },
   },
 
   whatWeDo: {
