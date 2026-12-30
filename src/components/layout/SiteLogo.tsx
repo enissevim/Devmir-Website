@@ -4,13 +4,13 @@ import lightLogo from '@/assets/images/devmir-logo-light.png'
 import { site } from '@/content/site'
 
 interface SiteLogoProps {
-  linked?: boolean
+  onClick?: () => void
   /** Light version, for dark backgrounds. */
   white?: boolean
   className?: string
 }
 
-export function SiteLogo({ linked = true, white = false, className = '' }: SiteLogoProps) {
+export function SiteLogo({ onClick, white = false, className = '' }: SiteLogoProps) {
   const image = (
     <img
       src={white ? lightLogo : devmirLogo}
@@ -21,13 +21,10 @@ export function SiteLogo({ linked = true, white = false, className = '' }: SiteL
     />
   )
 
-  if (!linked) {
-    return <span className={`inline-flex shrink-0 ${className}`}>{image}</span>
-  }
-
   return (
     <Link
       to="/"
+      onClick={onClick}
       className={`inline-flex shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${className}`}
       aria-label={`${site.shortName} home`}
     >

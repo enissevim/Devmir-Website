@@ -78,7 +78,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
         className="mobile-menu-panel absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col overflow-y-auto overscroll-contain bg-white pb-[env(safe-area-inset-bottom)]"
       >
         <div className="flex items-center justify-between border-b border-border px-6 py-5">
-          <SiteLogo linked={false} />
+          <SiteLogo onClick={onClose} />
           <button
             type="button"
             onClick={onClose}

@@ -2,7 +2,9 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 export function ScrollToHash() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
+  // Home links can be clicked again without changing the URL.
+  const homeKey = pathname === '/' ? key : null
 
   useEffect(() => {
     if (!hash) {
@@ -23,7 +25,7 @@ export function ScrollToHash() {
     }, 150)
 
     return () => window.clearTimeout(timer)
-  }, [pathname, hash])
+  }, [pathname, hash, homeKey])
 
   return null
 }
