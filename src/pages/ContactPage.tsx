@@ -1,3 +1,4 @@
+import { AnkaraOffice } from '@/components/AnkaraOffice'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useSearchParams } from 'react-router-dom'
@@ -162,6 +163,7 @@ export function ContactPage() {
                   </a>
                 </p>
               </address>
+              <AnkaraOffice />
               <p className="mt-5">
                 Shopping for yourself? Visit{' '}
                 <SmartLink href="https://www.sierrasocks.com/" className="textlink">

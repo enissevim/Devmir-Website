@@ -1,3 +1,4 @@
+import { AnkaraOffice } from '@/components/AnkaraOffice'
 import { PageMeta } from '@/components/seo/PageMeta'
 import { Cta, Details, Heading, PageHero, Section, Split } from '@/components/ui/Blocks'
 import { operationsContent, operationsMeta } from '@/content/operations'
@@ -11,7 +12,7 @@ export function OperationsPage() {
       <PageHero {...hero} />
 
       <Section>
-        <Split {...sourcing} photoFirst />
+        <Split {...sourcing} photoFirst><AnkaraOffice /></Split>
       </Section>
 
       <Section cream>

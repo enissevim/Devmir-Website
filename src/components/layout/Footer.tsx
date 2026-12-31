@@ -1,3 +1,4 @@
+import { AnkaraOffice } from '@/components/AnkaraOffice'
 import { SmartLink } from '@/components/ui/Btn'
 import { site } from '@/content/site'
 import { SiteLogo } from './SiteLogo'
@@ -48,6 +49,7 @@ export function Footer() {
               <br />
               {contact.address.city}, {contact.address.state} {contact.address.zip}
             </address>
+            <AnkaraOffice footer />
           </div>
         </div>
 
