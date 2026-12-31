@@ -143,27 +143,20 @@ export function ContactPage() {
                 height={733}
                 className="mt-7 h-auto w-full"
               />
-              <address className="cream p-7 not-italic">
-                <h3>{contact.company}</h3>
-                <p className="mt-2">
-                  {contact.address.street}
-                  <br />
-                  {contact.address.city}, {contact.address.state} {contact.address.zip}
-                  <br />
-                  {contact.address.country}
-                </p>
-                <p className="mt-3">
-                  <a href={contact.phoneHref} className="inline-block py-1 text-accent underline">
-                    {contact.phone}
-                  </a>
-                </p>
-                <p>
-                  <a href={contact.emailHref} className="inline-block py-1 text-accent underline">
-                    {contact.email}
-                  </a>
-                </p>
-              </address>
-              <AnkaraOffice />
+              <div className="cream" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,180px),1fr))', gap: 1, background: '#dcd8cd' }}>
+                <address className="cream not-italic" style={{ padding: '20px 14px', fontSize: 15, lineHeight: 1.55, display: 'flex', flexDirection: 'column' }}>
+                  <h3 style={{ fontSize: 22 }}>U.S. Office</h3>
+                  <div style={{ margin: '10px 0 12px', flex: 1 }}>
+                    {contact.company}<br />
+                    {contact.address.street}<br />
+                    {contact.address.city}, {contact.address.state} {contact.address.zip}<br />
+                    {contact.address.country}
+                  </div>
+                  <a href={contact.phoneHref} className="text-accent underline">{contact.phone}</a>
+                  <a href={contact.emailHref} className="text-accent underline">{contact.email}</a>
+                </address>
+                <AnkaraOffice paired />
+              </div>
               <p className="mt-5">
                 Shopping for yourself? Visit{' '}
                 <SmartLink href="https://www.sierrasocks.com/" className="textlink">
