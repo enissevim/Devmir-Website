@@ -153,3 +153,9 @@
     }
   }
 }
+
+.footer .office-panel{grid-column:1/-1}.office-panel address{color:#1e2926}.office-panel address a{color:#183b32}.office-panel>div:first-child a{font-size:15px;text-decoration:underline;margin-bottom:12px}@media(min-width:900px){.footer .footergrid{grid-template-columns:1.4fr 1fr 1fr}.footer .office-panel{max-width:650px;width:100%}}@media(min-width:1100px){.footer .footergrid{grid-template-columns:1.15fr .85fr .65fr minmax(410px,2fr);gap:25px}.footer .office-panel{grid-column:auto}}
+
+.footer .office-panel>div:last-child{background:#ffffff40!important}.footer .office-panel address{background:var(--color-footer);color:#d0d9d1}.footer .office-panel address h3{color:#e3c99a}.footer .office-panel address a{color:#d0d9d1}
+
+.footer{padding-block:24px 12px}.footer .legal{margin-top:16px;padding-top:10px}.footer .office-panel address{padding-block:8px!important}
